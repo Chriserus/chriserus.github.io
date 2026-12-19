@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Prompt from '../components/Prompt.astro';
+---
+
+<BaseLayout
+  title="Page not found - Krzysztof Borowiecki"
+  description="This page does not exist."
+  path="/404/"
+>
+  <main id="main">
+    <div class="section-inner not-found">
+      <Prompt command="cat: page: No such file or directory" />
+      <h1>Page not found</h1>
+      <p class="lede">That path is not on this site.</p>
+      <p>
+        <a class="btn btn-primary" href="/">Return home</a>
+      </p>
+    </div>
+  </main>
+</BaseLayout>

@@ -1,0 +1,18 @@
+---
+import { SITE_URL, person } from '../data/site';
+
+const data = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: person.name,
+  jobTitle: person.jobTitle,
+  url: `${SITE_URL}/`,
+  homeLocation: {
+    '@type': 'Place',
+    name: person.location,
+  },
+  sameAs: [person.linkedin, person.github],
+};
+---
+
+<script is:inline type="application/ld+json" set:html={JSON.stringify(data)} />

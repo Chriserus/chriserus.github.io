@@ -1,0 +1,28 @@
+---
+import { nav, person } from '../data/site';
+
+interface Props {
+  current?: 'home' | 'work';
+}
+
+const { current } = Astro.props;
+---
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="wordmark" href="/" aria-current={current === 'home' ? 'page' : undefined}>
+      <span class="prompt-char" aria-hidden="true">$</span>chriserus
+    </a>
+    <nav class="nav" aria-label="Primary">
+      {
+        nav.map((item) => (
+          <a href={item.href}>{item.label}</a>
+        ))
+      }
+      <a class="contact" href={person.linkedin} rel="me noopener noreferrer" target="_blank">
+        LinkedIn
+      </a>
+      <a href={person.github} rel="me noopener noreferrer" target="_blank">GitHub</a>
+    </nav>
+  </div>
+</header>

@@ -1,0 +1,121 @@
+---
+const title = 'Logical architecture of the self-hosted smart-home platform';
+const description =
+  'A generic layout: a Proxmox virtualisation host under Home Assistant core and Frigate NVR with object detection; ESPHome devices including Bluetooth proxies; Zigbee and Shelly devices; a UniFi network; e-ink dashboards; a Cloudflare Worker for external uptime monitoring; and AI agents assisting with operations. No addresses, hostnames, or security topology are shown.';
+---
+
+<figure class="figure">
+  <p class="visually-hidden">{title}. {description}</p>
+  <svg
+    class="arch-svg arch-wide"
+    viewBox="0 0 920 560"
+    width="920"
+    height="560"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <rect width="920" height="560" fill="#161b20" rx="8" />
+    <defs>
+      <style>
+        .box { fill: #1a2026; stroke: #e4ae3a; stroke-width: 1.25; }
+        .box-soft { fill: #1a2026; stroke: #3d4652; stroke-width: 1.25; }
+        .lbl { fill: #eceae4; font-family: ui-sans-serif, system-ui, sans-serif; font-size: 14px; }
+        .sub { fill: #b8b4aa; font-family: ui-monospace, monospace; font-size: 11px; }
+        .line { stroke: #73d392; stroke-width: 1.25; fill: none; }
+      </style>
+    </defs>
+    <rect class="box-soft" x="40" y="430" width="840" height="90" rx="6" />
+    <text class="lbl" x="60" y="470">Proxmox virtualisation host</text>
+    <text class="sub" x="60" y="492">runs the self-hosted services</text>
+    <rect class="box-soft" x="40" y="40" width="250" height="78" rx="6" />
+    <text class="lbl" x="58" y="74">UniFi network</text>
+    <text class="sub" x="58" y="96">segmented home network</text>
+    <rect class="box" x="330" y="200" width="260" height="90" rx="6" />
+    <text class="lbl" x="350" y="238">Home Assistant core</text>
+    <text class="sub" x="350" y="260">automation hub</text>
+    <rect class="box" x="630" y="200" width="250" height="90" rx="6" />
+    <text class="lbl" x="650" y="238">Frigate NVR</text>
+    <text class="sub" x="650" y="260">object detection</text>
+    <rect class="box" x="40" y="200" width="250" height="90" rx="6" />
+    <text class="lbl" x="58" y="238">ESPHome devices</text>
+    <text class="sub" x="58" y="260">e.g. Bluetooth proxies</text>
+    <rect class="box" x="40" y="320" width="250" height="78" rx="6" />
+    <text class="lbl" x="58" y="354">Zigbee and Shelly</text>
+    <text class="sub" x="58" y="376">field devices</text>
+    <rect class="box" x="330" y="40" width="260" height="78" rx="6" />
+    <text class="lbl" x="350" y="74">e-ink dashboards</text>
+    <text class="sub" x="350" y="96">status displays</text>
+    <rect class="box" x="630" y="40" width="250" height="78" rx="6" />
+    <text class="lbl" x="650" y="74">Cloudflare Worker</text>
+    <text class="sub" x="650" y="96">external uptime monitoring</text>
+    <rect class="box" x="330" y="320" width="260" height="78" rx="6" />
+    <text class="lbl" x="350" y="354">AI agents</text>
+    <text class="sub" x="350" y="376">assist with operations</text>
+    <path class="line" d="M165 118 L165 200" />
+    <path class="line" d="M460 118 L460 200" />
+    <path class="line" d="M755 118 L755 200" />
+    <path class="line" d="M165 290 L165 320" />
+    <path class="line" d="M290 245 L330 245" />
+    <path class="line" d="M590 245 L630 245" />
+    <path class="line" d="M460 290 L460 320" />
+    <path class="line" d="M165 398 L165 430" />
+    <path class="line" d="M460 398 L460 430" />
+    <path class="line" d="M755 290 L755 430" />
+  </svg>
+
+  <svg
+    class="arch-svg arch-narrow"
+    viewBox="0 0 360 980"
+    width="360"
+    height="980"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <rect width="360" height="980" fill="#161b20" rx="8" />
+    <defs>
+      <style>
+        .nbox { fill: #1a2026; stroke: #e4ae3a; stroke-width: 1.5; }
+        .nsoft { fill: #1a2026; stroke: #3d4652; stroke-width: 1.5; }
+        .nlbl { fill: #eceae4; font-family: ui-sans-serif, system-ui, sans-serif; font-size: 16px; }
+        .nsub { fill: #b8b4aa; font-family: ui-monospace, monospace; font-size: 13px; }
+        .nline { stroke: #73d392; stroke-width: 1.5; fill: none; }
+      </style>
+    </defs>
+    {
+      (
+        [
+          { x: 24, y: 24, klass: 'nsoft', label: 'UniFi network', sub: 'segmented home network' },
+          { x: 24, y: 128, klass: 'nbox', label: 'e-ink dashboards', sub: 'status displays' },
+          { x: 24, y: 232, klass: 'nbox', label: 'Cloudflare Worker', sub: 'external uptime monitoring' },
+          { x: 24, y: 336, klass: 'nbox', label: 'ESPHome devices', sub: 'e.g. Bluetooth proxies' },
+          { x: 24, y: 440, klass: 'nbox', label: 'Home Assistant core', sub: 'automation hub' },
+          { x: 24, y: 544, klass: 'nbox', label: 'Frigate NVR', sub: 'object detection' },
+          { x: 24, y: 648, klass: 'nbox', label: 'Zigbee and Shelly', sub: 'field devices' },
+          { x: 24, y: 752, klass: 'nbox', label: 'AI agents', sub: 'assist with operations' },
+          { x: 24, y: 856, klass: 'nsoft', label: 'Proxmox virtualisation host', sub: 'runs the self-hosted services' },
+        ] as const
+      ).map((node) => (
+        <>
+          <rect class={node.klass} x={node.x} y={node.y} width="312" height="88" rx="6" />
+          <text class="nlbl" x={node.x + 16} y={node.y + 36}>
+            {node.label}
+          </text>
+          <text class="nsub" x={node.x + 16} y={node.y + 60}>
+            {node.sub}
+          </text>
+        </>
+      ))
+    }
+    <path class="nline" d="M180 112 L180 128" />
+    <path class="nline" d="M180 216 L180 232" />
+    <path class="nline" d="M180 320 L180 336" />
+    <path class="nline" d="M180 424 L180 440" />
+    <path class="nline" d="M180 528 L180 544" />
+    <path class="nline" d="M180 632 L180 648" />
+    <path class="nline" d="M180 736 L180 752" />
+    <path class="nline" d="M180 840 L180 856" />
+  </svg>
+  <figcaption>
+    Logical components only. No hostnames, addresses, camera placements, or security design.
+  </figcaption>
+</figure>

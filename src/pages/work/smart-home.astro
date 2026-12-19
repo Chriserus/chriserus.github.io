@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Prompt from '../../components/Prompt.astro';
+import ArchitectureDiagram from '../../components/ArchitectureDiagram.astro';
+import { caseStudies, meta } from '../../data/site';
+
+const study = caseStudies[0];
+---
+
+<BaseLayout
+  current="work"
+  path={study.href}
+  title={`${study.title} - ${meta.title}`}
+  description={study.seoDescription}
+>
+  <main id="main">
+    <article class="page-hero">
+      <div class="section-inner">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="/">Home</a></li>
+            <li><a href="/#work">Selected work</a></li>
+            <li aria-current="page">{study.title}</li>
+          </ol>
+        </nav>
+        <Prompt command="cat work/smart-home" />
+        <p class="kicker">{study.kind}</p>
+        <h1>{study.title}</h1>
+        <div class="prose">
+          <p>
+            A personal self-hosted smart-home platform. It is built around Home Assistant core,
+            with Frigate NVR providing object detection, ESPHome devices (for example Bluetooth
+            proxies), a Proxmox virtualisation host, and a segmented UniFi network.
+          </p>
+          <p>
+            Field devices include Zigbee and Shelly hardware. External uptime monitoring runs
+            via a Cloudflare Worker. e-ink dashboards show status, and AI agents assist with
+            operations.
+          </p>
+          <p>
+            This page describes logical building blocks only. It does not include addresses,
+            hostnames, camera placements, or security design.
+          </p>
+        </div>
+        <ArchitectureDiagram />
+        <p>
+          <a class="back-link" href="/#work">← Back to selected work</a>
+        </p>
+      </div>
+    </article>
+  </main>
+</BaseLayout>

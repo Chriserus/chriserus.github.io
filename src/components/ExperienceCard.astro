@@ -1,0 +1,14 @@
+---
+import type { ExperienceCard as ExperienceCardType } from '../data/site';
+
+interface Props {
+  card: ExperienceCardType;
+}
+
+const { card } = Astro.props;
+---
+
+<article class="exp-card">
+  <h3>{card.domain}</h3>
+  <p class="exp-body">{card.body}</p>
+</article>

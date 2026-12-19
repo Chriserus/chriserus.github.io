@@ -1,0 +1,24 @@
+---
+import type { SkillGroup as SkillGroupType } from '../data/site';
+import Prompt from './Prompt.astro';
+
+interface Props {
+  group: SkillGroupType;
+}
+
+const { group } = Astro.props;
+---
+
+<section class="panel" aria-labelledby={`skill-${group.id}`}>
+  <Prompt command={group.command} />
+  <h3 id={`skill-${group.id}`}>{group.label}</h3>
+  <ul class="tags">
+    {
+      group.skills.map((skill) => (
+        <li class="tag">
+          <span>{skill}</span>
+        </li>
+      ))
+    }
+  </ul>
+</section>
