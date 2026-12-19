@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /og-preview/
+
+Sitemap: https://chriserus.com/sitemap-index.xml

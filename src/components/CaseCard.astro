@@ -1,0 +1,16 @@
+---
+import type { CaseStudy } from '../data/site';
+
+interface Props {
+  study: CaseStudy;
+}
+
+const { study } = Astro.props;
+---
+
+<a class="case-card" href={study.href}>
+  <p class="kicker">{study.kind}</p>
+  <h3>{study.title}</h3>
+  <p>{study.summary}</p>
+  <span class="more">Read case study →</span>
+</a>
