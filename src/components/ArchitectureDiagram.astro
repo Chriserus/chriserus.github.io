@@ -4,7 +4,7 @@ const description =
   'A generic layout: a Proxmox virtualisation host under Home Assistant core and Frigate NVR with object detection; ESPHome devices including Bluetooth proxies; Zigbee and Shelly devices; a UniFi network; e-ink dashboards; a Cloudflare Worker for external uptime monitoring; and AI agents assisting with operations. No addresses, hostnames, or security topology are shown.';
 ---
 
-<figure class="figure">
+<figure class="figure" aria-label={title} aria-describedby="arch-caption">
   <p class="visually-hidden">{title}. {description}</p>
   <svg
     class="arch-svg arch-wide"
@@ -115,7 +115,7 @@ const description =
     <path class="nline" d="M180 736 L180 752" />
     <path class="nline" d="M180 840 L180 856" />
   </svg>
-  <figcaption>
+  <figcaption id="arch-caption">
     Logical components only. No hostnames, addresses, camera placements, or security design.
   </figcaption>
 </figure>

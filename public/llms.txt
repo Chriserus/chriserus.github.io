@@ -1,0 +1,45 @@
+# Krzysztof Borowiecki
+
+> Senior Fullstack Engineer (Java, TypeScript) with blockchain. Independent B2B software engineer (ChriserusSoftware) since 2021. Based in Wrocław, Poland.
+
+Builds enterprise backends and web apps with Java/Spring Boot and React/TypeScript, plus smart contracts and Web3 tooling. Uses AI-assisted engineering workflows and coding agents across development, code review, and self-hosted automation. 8+ years of commercial experience since 2018. Also known as Chriserus.
+
+## Pages
+
+- [Home](https://chriserus.com/): Portfolio of Krzysztof Borowiecki (Chriserus)
+- [Self-hosted smart-home platform](https://chriserus.com/work/smart-home/): Personal project. Home Assistant core with Frigate NVR, ESPHome devices, a Proxmox host, UniFi networking, Zigbee and Shelly devices, external uptime monitoring, e-ink dashboards, and AI agents assisting with operations.
+- [Open-source Web3 contributions](https://chriserus.com/work/web3/): Open source. 200+ merged pull requests across Chain4Travel's Camino ecosystem, CryptoBlades and aptos-core, plus Home Assistant community integrations. Older finished Web3 work includes Riveted Technology, CryptoBlades, and Chain4Travel.
+
+## Skills
+
+- Backend: Java, Spring Boot, Microservices, REST, PostgreSQL, Node.js, Kafka, RabbitMQ, Hibernate
+- Frontend: React, TypeScript, Redux, Vue, Angular
+- Cloud and DevOps: AWS, Docker, Jenkins
+- Web3: Solidity, smart contracts, Web3j
+- Practices: Scrum/Kanban, tech lead and mentoring, testing with Selenium/Cucumber
+- AI and tooling: AI-assisted development, coding agents, MCP integrations, LLM workflow automation
+
+## Experience
+
+Independent B2B software engineer (ChriserusSoftware) since 2021.
+
+- Product SaaS: Built and extended a public safety incident and crisis management product, including modules such as customizable forms and mobile event management, using React, Java and Spring Boot. Took part in software design and architecture decisions for microservices and web applications, and implemented and maintained new features.
+- Blockchain and dApps: Architected and developed full stack blockchain applications that combined Solidity smart contracts with frontend and backend services, using TypeScript, React, Node.js, AWS and REST. As Tech Lead at Riveted Technology, led work on a large play to earn Web3 game on Binance Smart Chain, including smart contract features and application work that talked to contracts and backend services; at Chain4Travel, built frontend libraries for the Camino chain and added features to and maintained Camino Wallet.
+
+## Education and certification
+
+- AWS Certified Developer, Associate (2021)
+- Domain Driven Design (Bottega, 2019)
+- BSc Eng. in Electronics, Wrocław University of Science and Technology
+- Studied Applied Computer Science (master's programme), Warsaw University of Technology
+
+## Languages
+
+- Polish (native)
+- English (C1)
+- German (B1)
+
+## Profiles
+
+- [LinkedIn](https://www.linkedin.com/in/krzysztof-borowiecki)
+- [GitHub](https://github.com/Chriserus)

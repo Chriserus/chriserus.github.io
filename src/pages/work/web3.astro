@@ -1,19 +1,14 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Prompt from '../../components/Prompt.astro';
-import { caseStudies, meta, person } from '../../data/site';
+import { caseStudies, person } from '../../data/site';
 
 const study = caseStudies[1];
 ---
 
-<BaseLayout
-  current="work"
-  path={study.href}
-  title={`${study.title} - ${meta.title}`}
-  description={study.seoDescription}
->
+<BaseLayout current="work" path={study.href}>
   <main id="main">
-    <article class="page-hero">
+    <article class="page-hero" aria-labelledby="case-title">
       <div class="section-inner">
         <nav class="crumbs" aria-label="Breadcrumb">
           <ol>
@@ -24,7 +19,8 @@ const study = caseStudies[1];
         </nav>
         <Prompt command="git log --merges" />
         <p class="kicker">{study.kind}</p>
-        <h1>{study.title}</h1>
+        <h1 id="case-title">{study.title}</h1>
+        <h2 class="visually-hidden">Overview</h2>
         <div class="prose">
           <p>
             200+ merged pull requests across Chain4Travel's Camino ecosystem (wallet, SDK,

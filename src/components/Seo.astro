@@ -1,37 +1,67 @@
 ---
-import { SITE_URL, meta, person } from '../data/site';
+import { person } from '../data/site';
+import {
+  THEME_COLOR,
+  OG_IMAGE_WIDTH,
+  OG_IMAGE_HEIGHT,
+  OG_IMAGE_TYPE,
+  OG_LOCALE,
+  PROFILE_FIRST_NAME,
+  PROFILE_LAST_NAME,
+  PROFILE_USERNAME,
+  getPageSeo,
+  ogImageUrl,
+} from '../data/seo';
 
 interface Props {
   title?: string;
   description?: string;
   path?: string;
+  googleSiteVerification?: string;
 }
 
-const title = Astro.props.title ?? meta.title;
-const description = Astro.props.description ?? meta.description;
 const path = Astro.props.path ?? '/';
-const canonical = new URL(path, SITE_URL).href;
-const ogImage = new URL('/og.png', SITE_URL).href;
+const seo = getPageSeo(path, Astro.props);
+const ogImage = ogImageUrl();
+const googleSiteVerification =
+  Astro.props.googleSiteVerification ?? import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION;
 ---
 
-<title>{title}</title>
-<meta name="description" content={description} />
-<link rel="canonical" href={canonical} />
+<title>{seo.title}</title>
+<meta name="description" content={seo.description} />
+<link rel="canonical" href={seo.canonical} />
 <meta name="author" content={person.name} />
-<meta name="theme-color" content="#101317" />
-<meta property="og:type" content="website" />
+<meta name="theme-color" content={THEME_COLOR} />
+<meta name="robots" content={seo.robots} />
+{
+  googleSiteVerification ? (
+    <meta name="google-site-verification" content={googleSiteVerification} />
+  ) : null
+}
+<meta property="og:type" content={seo.ogType} />
 <meta property="og:site_name" content={person.name} />
-<meta property="og:title" content={title} />
-<meta property="og:description" content={description} />
-<meta property="og:url" content={canonical} />
+<meta property="og:locale" content={OG_LOCALE} />
+<meta property="og:title" content={seo.title} />
+<meta property="og:description" content={seo.description} />
+<meta property="og:url" content={seo.canonical} />
 <meta property="og:image" content={ogImage} />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content={`${person.name} - ${person.jobTitle}`} />
-<meta property="og:locale" content="en" />
+<meta property="og:image:width" content={String(OG_IMAGE_WIDTH)} />
+<meta property="og:image:height" content={String(OG_IMAGE_HEIGHT)} />
+<meta property="og:image:alt" content={seo.ogImageAlt} />
+<meta property="og:image:type" content={OG_IMAGE_TYPE} />
+{
+  seo.ogType === 'profile' ? (
+    <>
+      <meta property="profile:first_name" content={PROFILE_FIRST_NAME} />
+      <meta property="profile:last_name" content={PROFILE_LAST_NAME} />
+      <meta property="profile:username" content={PROFILE_USERNAME} />
+    </>
+  ) : null
+}
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content={title} />
-<meta name="twitter:description" content={description} />
+<meta name="twitter:title" content={seo.title} />
+<meta name="twitter:description" content={seo.description} />
 <meta name="twitter:image" content={ogImage} />
+<meta name="twitter:image:alt" content={seo.ogImageAlt} />
 <link rel="me" href={person.linkedin} />
 <link rel="me" href={person.github} />

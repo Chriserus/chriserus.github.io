@@ -1,16 +1,26 @@
 // @ts-check
 import { defineConfig, fontProviders } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import { SITE_URL } from './src/data/site.ts';
+import { INDEXABLE_PATHS } from './src/data/seo.ts';
+
+const sitemapPages = new Set(INDEXABLE_PATHS.map((path) => new URL(path, `${SITE_URL}/`).href));
 
 // Static GitHub Pages build for custom domain chriserus.com (base '/').
 export default defineConfig({
-  site: 'https://chriserus.com',
+  site: SITE_URL,
   base: '/',
   output: 'static',
   trailingSlash: 'always',
   integrations: [
     sitemap({
-      filter: (page) => !page.includes('/og-preview') && !page.includes('/404'),
+      filter: (page) => sitemapPages.has(page),
+      serialize(item) {
+        return {
+          ...item,
+          lastmod: new Date().toISOString(),
+        };
+      },
     }),
   ],
   fonts: [

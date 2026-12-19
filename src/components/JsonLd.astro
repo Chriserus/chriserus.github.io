@@ -1,17 +1,136 @@
 ---
-import { SITE_URL, person } from '../data/site';
+import {
+  SITE_URL,
+  person,
+  skillGroups,
+  languages,
+  education,
+  caseStudies,
+} from '../data/site';
+import {
+  PERSON_ID,
+  WEBSITE_ID,
+  WEBPAGE_ID,
+  SITE_LANGUAGE,
+  getPageSeo,
+  ogImageUrl,
+  canonicalUrl,
+} from '../data/seo';
+
+interface Props {
+  path?: string;
+  title?: string;
+  description?: string;
+}
+
+const path = Astro.props.path ?? '/';
+const seo = getPageSeo(path, Astro.props);
+const image = ogImageUrl();
+const knowsAbout = skillGroups.flatMap((group) => [...group.skills]);
+
+const website = {
+  '@type': 'WebSite',
+  '@id': WEBSITE_ID,
+  url: `${SITE_URL}/`,
+  name: person.name,
+  inLanguage: SITE_LANGUAGE,
+  publisher: { '@id': PERSON_ID },
+};
+
+const personNode = {
+  '@type': 'Person',
+  '@id': PERSON_ID,
+  name: person.name,
+  alternateName: 'Chriserus',
+  url: `${SITE_URL}/`,
+  image,
+  jobTitle: person.jobTitle,
+  description: person.summary,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Wrocław',
+    addressCountry: 'PL',
+  },
+  sameAs: [person.linkedin, person.github],
+  knowsAbout,
+  knowsLanguage: languages.map((language) => language.name),
+  alumniOf: [
+    {
+      '@type': 'CollegeOrUniversity',
+      name: 'Wrocław University of Science and Technology',
+    },
+  ],
+  hasCredential: [
+    {
+      '@type': 'EducationalOccupationalCredential',
+      name: education[0],
+    },
+    {
+      '@type': 'EducationalOccupationalCredential',
+      name: education[1],
+    },
+  ],
+  worksFor: {
+    '@type': 'Organization',
+    name: 'ChriserusSoftware',
+  },
+};
+
+const graph: Record<string, unknown>[] = [website, personNode];
+
+if (seo.path === '/') {
+  graph.push({
+    '@type': 'ProfilePage',
+    '@id': WEBPAGE_ID,
+    url: `${SITE_URL}/`,
+    name: seo.title,
+    isPartOf: { '@id': WEBSITE_ID },
+    mainEntity: { '@id': PERSON_ID },
+    inLanguage: SITE_LANGUAGE,
+  });
+}
+
+const study = caseStudies.find((item) => item.href === seo.path);
+if (study) {
+  const articleUrl = canonicalUrl(study.href);
+  graph.push({
+    '@type': 'TechArticle',
+    headline: study.title,
+    description: seo.description,
+    url: articleUrl,
+    author: { '@id': PERSON_ID },
+    publisher: { '@id': PERSON_ID },
+    image,
+    inLanguage: SITE_LANGUAGE,
+  });
+  graph.push({
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'Home',
+        item: `${SITE_URL}/`,
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: 'Selected work',
+        item: `${SITE_URL}/#work`,
+      },
+      {
+        '@type': 'ListItem',
+        position: 3,
+        name: study.title,
+        item: articleUrl,
+      },
+    ],
+  });
+}
 
 const data = {
   '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: person.name,
-  jobTitle: person.jobTitle,
-  url: `${SITE_URL}/`,
-  homeLocation: {
-    '@type': 'Place',
-    name: person.location,
-  },
-  sameAs: [person.linkedin, person.github],
+  '@graph': graph,
 };
 ---
 
