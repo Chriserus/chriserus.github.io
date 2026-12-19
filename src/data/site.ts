@@ -6,7 +6,7 @@ export const person = {
   location: 'Wrocław, Poland',
   experienceLine: '8+ years of commercial experience since 2018',
   summary:
-    'Builds enterprise backends and web apps with Java/Spring Boot and React/TypeScript, plus smart contracts and Web3 tooling.',
+    'Builds enterprise backends and web apps with Java/Spring Boot and React/TypeScript, plus smart contracts and Web3 tooling. Uses AI-assisted engineering workflows and coding agents across development, code review, and self-hosted automation.',
   independentLine: 'Independent B2B software engineer (ChriserusSoftware) since 2021.',
   linkedin: 'https://www.linkedin.com/in/krzysztof-borowiecki',
   github: 'https://github.com/Chriserus',
@@ -15,7 +15,7 @@ export const person = {
 export const meta = {
   title: 'Krzysztof Borowiecki - Senior Fullstack Engineer',
   description:
-    'Senior Fullstack Engineer (Java, TypeScript) with blockchain. Enterprise backends, web apps, and Web3. Based in Wrocław, Poland.',
+    'Senior Fullstack Engineer (Java, TypeScript) with blockchain and AI-assisted workflows. Enterprise backends, web apps, Web3, and agent automation. Based in Wrocław, Poland.',
 } as const;
 
 export type SkillGroup = {
@@ -65,6 +65,17 @@ export const skillGroups: readonly SkillGroup[] = [
     label: 'Practices',
     command: 'skills --group practices',
     skills: ['Scrum/Kanban', 'tech lead and mentoring', 'testing with Selenium/Cucumber'],
+  },
+  {
+    id: 'ai',
+    label: 'AI and tooling',
+    command: 'skills --group ai',
+    skills: [
+      'AI-assisted development',
+      'coding agents',
+      'MCP integrations',
+      'LLM workflow automation',
+    ],
   },
 ];
 
