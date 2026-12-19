@@ -12,9 +12,16 @@ interface Props {
   description?: string;
   path?: string;
   current?: 'home' | 'work';
+  googleSiteVerification?: string;
 }
 
-const { title, description, path, current = 'home' } = Astro.props;
+const {
+  title,
+  description,
+  path,
+  current = 'home',
+  googleSiteVerification,
+} = Astro.props;
 ---
 
 <!doctype html>
@@ -25,8 +32,13 @@ const { title, description, path, current = 'home' } = Astro.props;
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <Seo title={title} description={description} path={path} />
-    <JsonLd />
+    <Seo
+      title={title}
+      description={description}
+      path={path}
+      googleSiteVerification={googleSiteVerification}
+    />
+    <JsonLd path={path} title={title} description={description} />
     <Font cssVariable="--font-inter" preload />
     <Font cssVariable="--font-jetbrains" />
   </head>
