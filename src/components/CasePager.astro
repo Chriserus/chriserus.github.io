@@ -1,0 +1,44 @@
+---
+import type { Dictionary, Locale } from '../i18n';
+import { workPath, homePath } from '../i18n';
+
+interface Props {
+  ui: Dictionary;
+  locale: Locale;
+  slug: 'smart-home' | 'web3';
+}
+
+const { ui, locale, slug } = Astro.props;
+const studies = ui.caseStudies;
+const index = studies.findIndex((study) => study.slug === slug);
+const prev = index > 0 ? studies[index - 1] : undefined;
+const next = index >= 0 && index < studies.length - 1 ? studies[index + 1] : undefined;
+---
+
+<nav class="case-pager" aria-label={ui.workHeading}>
+  <div>
+    {
+      prev ? (
+        <a href={workPath(prev.slug, locale)}>
+          <span class="kicker">{ui.prevCase}</span>
+          <span>{prev.title}</span>
+        </a>
+      ) : (
+        <span></span>
+      )
+    }
+  </div>
+  <a class="back-link" href={`${homePath(locale)}#work`}>{ui.backToWork}</a>
+  <div class="case-pager-next">
+    {
+      next ? (
+        <a href={workPath(next.slug, locale)}>
+          <span class="kicker">{ui.nextCase}</span>
+          <span>{next.title}</span>
+        </a>
+      ) : (
+        <span></span>
+      )
+    }
+  </div>
+</nav>

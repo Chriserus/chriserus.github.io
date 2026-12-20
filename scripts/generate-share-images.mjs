@@ -5,6 +5,15 @@ import path from 'node:path';
 const base = process.env.SITE_ORIGIN ?? 'http://127.0.0.1:4321';
 const publicDir = path.resolve('public');
 
+const shots = [
+  { url: '/og-preview/', file: 'og.png' },
+  { url: '/og-preview/smart-home/', file: 'og-smart-home.png' },
+  { url: '/og-preview/web3/', file: 'og-web3.png' },
+  { url: '/og-preview/pl/', file: 'og-pl.png' },
+  { url: '/og-preview/pl/smart-home/', file: 'og-pl-smart-home.png' },
+  { url: '/og-preview/pl/web3/', file: 'og-pl-web3.png' },
+];
+
 const browser = await puppeteer.launch({
   executablePath: process.env.CHROME_PATH ?? '/usr/bin/google-chrome-stable',
   args: ['--no-sandbox', '--disable-dev-shm-usage', '--font-render-hinting=none'],
@@ -21,7 +30,9 @@ async function shot(page, url, file, width, height) {
 }
 
 const page = await browser.newPage();
-await shot(page, `${base}/og-preview/`, path.join(publicDir, 'og.png'), 1200, 630);
+for (const item of shots) {
+  await shot(page, `${base}${item.url}`, path.join(publicDir, item.file), 1200, 630);
+}
 
 await page.setContent(`<!doctype html>
 <html><head><style>

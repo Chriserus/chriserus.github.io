@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Prompt from '../../../components/Prompt.astro';
+import HeadingAnchor from '../../../components/HeadingAnchor.astro';
+import CasePager from '../../../components/CasePager.astro';
+import Web3Diagram from '../../../components/Web3Diagram.astro';
+import { t, homePath } from '../../../i18n';
+import { person } from '../../../data/site';
+
+const locale = 'pl' as const;
+const ui = t(locale);
+const study = ui.caseStudies[1];
+---
+
+<BaseLayout current="work" path="/pl/work/web3/" readingProgress>
+  <main id="main">
+    <article class="page-hero" aria-labelledby="case-title">
+      <div class="section-inner">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <ol>
+            <li><a href={homePath(locale)}>{ui.breadcrumbHome}</a></li>
+            <li><a href={`${homePath(locale)}#work`}>{ui.breadcrumbWork}</a></li>
+            <li aria-current="page">{study.title}</li>
+          </ol>
+        </nav>
+        <Prompt command="git log --merges" />
+        <p class="kicker">{study.kind}</p>
+        <h1 id="case-title">{study.title}</h1>
+        <HeadingAnchor id="overview" label={ui.sectionLink}>{ui.overview}</HeadingAnchor>
+        <div class="prose">
+          <p>{ui.web3Intro}</p>
+          <p>
+            {ui.codeAndPrs}{' '}
+            <a href={person.github} rel="me noopener noreferrer" target="_blank">
+              {person.githubLabel} <span class="visually-hidden">{ui.newTab}</span>
+            </a>.
+          </p>
+        </div>
+        <HeadingAnchor id="contributions" label={ui.sectionLink}>{ui.contributionMap}</HeadingAnchor>
+        <Web3Diagram ui={ui} />
+        <HeadingAnchor id="older-work" label={ui.sectionLink}>{ui.olderWork}</HeadingAnchor>
+        <div class="prose">
+          <ul>
+            {ui.olderWorkItems.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+        <CasePager ui={ui} locale={locale} slug="web3" />
+      </div>
+    </article>
+  </main>
+</BaseLayout>

@@ -1,0 +1,12 @@
+---
+import OgLayout from '../../layouts/OgLayout.astro';
+import OgCard from '../../components/OgCard.astro';
+import { t } from '../../i18n';
+import { person } from '../../data/site';
+
+const ui = t('en');
+---
+
+<OgLayout title="Open Graph preview">
+  <OgCard prompt="whoami" title={person.name} subtitle={ui.jobTitle} footLeft={ui.location} />
+</OgLayout>

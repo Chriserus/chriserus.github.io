@@ -1,0 +1,23 @@
+{
+  "name": "Krzysztof Borowiecki",
+  "short_name": "chriserus",
+  "description": "Senior Fullstack Engineer (Java, TypeScript) with blockchain. Enterprise backends, web apps, Web3, and AI-assisted workflows.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#101317",
+  "theme_color": "#101317",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any",
+      "purpose": "any"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "type": "image/png",
+      "sizes": "180x180"
+    }
+  ]
+}

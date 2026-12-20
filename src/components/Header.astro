@@ -1,28 +1,93 @@
 ---
-import { nav, person } from '../data/site';
+import { person, THEME_STORAGE_KEY } from '../data/site';
+import type { Dictionary, Locale } from '../i18n';
+import { homePath, localizedPath } from '../i18n';
 
 interface Props {
+  ui: Dictionary;
+  locale: Locale;
+  path: string;
   current?: 'home' | 'work';
 }
 
-const { current } = Astro.props;
+const { ui, locale, path, current = 'home' } = Astro.props;
+const home = homePath(locale);
+const enHref = localizedPath(path, 'en');
+const plHref = localizedPath(path, 'pl');
 ---
 
 <header class="site-header">
   <div class="header-inner">
-    <a class="wordmark" href="/" aria-current={current === 'home' ? 'page' : undefined}>
+    <a class="wordmark" href={home} aria-current={current === 'home' ? 'page' : undefined}>
       <span class="prompt-char" aria-hidden="true">$</span>chriserus
     </a>
-    <nav class="nav" aria-label="Primary">
-      {
-        nav.map((item) => (
-          <a href={item.href}>{item.label}</a>
-        ))
-      }
-      <a class="contact" href={person.linkedin} rel="me noopener noreferrer" target="_blank">
-        LinkedIn
-      </a>
-      <a href={person.github} rel="me noopener noreferrer" target="_blank">GitHub</a>
-    </nav>
+    <div class="header-tools">
+      <nav class="nav" aria-label={ui.primaryNav}>
+        {
+          ui.nav.map((item) => (
+            <a href={`${home}${item.hash}`}>{item.label}</a>
+          ))
+        }
+        <a class="contact" href={person.linkedin} rel="me noopener noreferrer" target="_blank">
+          LinkedIn <span class="visually-hidden">{ui.newTab}</span>
+        </a>
+        <a href={person.github} rel="me noopener noreferrer" target="_blank">
+          GitHub <span class="visually-hidden">{ui.newTab}</span>
+        </a>
+      </nav>
+      <div class="header-controls">
+        <nav class="lang-switch" aria-label={ui.languageNav}>
+          <a href={enHref} lang="en" hreflang="en" aria-current={locale === 'en' ? 'page' : undefined}>
+            EN
+          </a>
+          <span aria-hidden="true">/</span>
+          <a href={plHref} lang="pl" hreflang="pl" aria-current={locale === 'pl' ? 'page' : undefined}>
+            PL
+          </a>
+        </nav>
+        <div class="header-js-controls">
+        <button
+          type="button"
+          class="theme-toggle"
+          data-theme-toggle
+          data-storage-key={THEME_STORAGE_KEY}
+          data-label-light={ui.themeToLight}
+          data-label-dark={ui.themeToDark}
+          aria-label={ui.themeToLight}
+        >
+          <span class="theme-icon theme-icon-dark" aria-hidden="true">
+            <svg viewBox="0 0 16 16" width="16" height="16">
+              <circle cx="8" cy="8" r="3" fill="currentColor"></circle>
+              <g stroke="currentColor" stroke-width="1.25" stroke-linecap="round">
+                <line x1="8" y1="1.4" x2="8" y2="3.1"></line>
+                <line x1="8" y1="12.9" x2="8" y2="14.6"></line>
+                <line x1="1.4" y1="8" x2="3.1" y2="8"></line>
+                <line x1="12.9" y1="8" x2="14.6" y2="8"></line>
+                <line x1="3.2" y1="3.2" x2="4.4" y2="4.4"></line>
+                <line x1="11.6" y1="11.6" x2="12.8" y2="12.8"></line>
+                <line x1="3.2" y1="12.8" x2="4.4" y2="11.6"></line>
+                <line x1="11.6" y1="4.4" x2="12.8" y2="3.2"></line>
+              </g>
+            </svg>
+          </span>
+          <span class="theme-icon theme-icon-light" aria-hidden="true">
+            <svg viewBox="0 0 16 16" width="16" height="16">
+              <path fill="currentColor" d="M5.8 1.7a6.3 6.3 0 1 0 8.5 8.5 5 5 0 0 1-8.5-8.5z"></path>
+            </svg>
+          </span>
+        </button>
+        <button
+          type="button"
+          class="cmd-trigger"
+          data-cmd-open
+          aria-haspopup="dialog"
+          aria-controls="command-palette"
+          aria-label={ui.commandOpen}
+        >
+          <kbd>/</kbd>
+        </button>
+        </div>
+      </div>
+    </div>
   </div>
 </header>

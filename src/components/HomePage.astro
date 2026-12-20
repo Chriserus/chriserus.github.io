@@ -1,0 +1,100 @@
+---
+import Prompt from './Prompt.astro';
+import SkillGroup from './SkillGroup.astro';
+import CaseCard from './CaseCard.astro';
+import ExperienceCard from './ExperienceCard.astro';
+import type { Dictionary, Locale } from '../i18n';
+import { person } from '../data/site';
+import { workPath } from '../i18n';
+
+interface Props {
+  ui: Dictionary;
+  locale: Locale;
+}
+
+const { ui, locale } = Astro.props;
+---
+
+<main id="main">
+  <section class="hero" aria-labelledby="whoami">
+    <div class="section-inner">
+      <Prompt command="whoami" />
+      <h1 id="whoami">
+        {person.name}<span class="cursor" aria-hidden="true"></span>
+      </h1>
+      <p class="role">{ui.jobTitle}</p>
+      <p class="meta-line">{ui.location}. {ui.experienceLine}.</p>
+      <p class="summary">{ui.summary}</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href={person.linkedin} rel="me noopener noreferrer" target="_blank">
+          LinkedIn <span class="visually-hidden">{ui.newTab}</span>
+        </a>
+        <a class="btn btn-ghost" href={person.github} rel="me noopener noreferrer" target="_blank">
+          GitHub <span class="visually-hidden">{ui.newTab}</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="skills" aria-labelledby="skills-heading">
+    <div class="section-inner">
+      <Prompt command="skills --list" />
+      <h2 id="skills-heading">{ui.skillsHeading}</h2>
+      <div class="skill-grid">
+        {ui.skillGroups.map((group) => <SkillGroup group={group} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="work" aria-labelledby="work-heading">
+    <div class="section-inner">
+      <Prompt command="ls selected-work" />
+      <h2 id="work-heading">{ui.workHeading}</h2>
+      <div class="card-grid">
+        {
+          ui.caseStudies.map((study) => (
+            <CaseCard study={study} href={workPath(study.slug, locale)} readLabel={ui.readCase} />
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="experience" aria-labelledby="experience-heading">
+    <div class="section-inner">
+      <Prompt command="experience" />
+      <h2 id="experience-heading">{ui.experienceHeading}</h2>
+      <p class="lede">{ui.independentLine}</p>
+      <div class="card-grid experience-grid">
+        {ui.experienceCards.map((card) => <ExperienceCard card={card} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="education" aria-labelledby="education-heading">
+    <div class="section-inner">
+      <Prompt command="creds" />
+      <h2 id="education-heading">{ui.educationHeading}</h2>
+      <ul class="cred-list">
+        {ui.education.map((item) => <li>{item}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="languages" aria-labelledby="languages-heading">
+    <div class="section-inner">
+      <Prompt command="locale" />
+      <h2 id="languages-heading">{ui.languagesHeading}</h2>
+      <ul class="lang-list">
+        {
+          ui.languages.map((lang) => (
+            <li>
+              <strong>{lang.name}</strong>
+              <span>{lang.level}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</main>

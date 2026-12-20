@@ -1,17 +1,46 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Prompt from '../components/Prompt.astro';
+import { t, workPath } from '../i18n';
+
+const en = t('en');
+const pl = t('pl');
 ---
 
 <BaseLayout path="/404/">
   <main id="main" aria-labelledby="not-found-title">
     <div class="section-inner not-found">
       <Prompt command="cat: page: No such file or directory" />
-      <h1 id="not-found-title">Page not found</h1>
-      <p class="lede">That path is not on this site.</p>
-      <p>
-        <a class="btn btn-primary" href="/">Return home</a>
-      </p>
+      <h1 id="not-found-title">{en.notFoundTitle}</h1>
+      <p class="lede">{en.notFoundBody}</p>
+      <p class="lede" lang="pl">{pl.notFoundBody}</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="/">{en.returnHome}</a>
+        <a class="btn btn-ghost" href="/pl/" lang="pl">{pl.returnHome}</a>
+      </div>
+      <h2 class="not-found-hint">{en.notFoundHint}</h2>
+      <ul class="not-found-links">
+        <li>
+          <a href={workPath('smart-home', 'en')}>{en.caseStudies[0].title}</a>
+          <span aria-hidden="true"> / </span>
+          <a href={workPath('smart-home', 'pl')} lang="pl">{pl.caseStudies[0].title}</a>
+        </li>
+        <li>
+          <a href={workPath('web3', 'en')}>{en.caseStudies[1].title}</a>
+          <span aria-hidden="true"> / </span>
+          <a href={workPath('web3', 'pl')} lang="pl">{pl.caseStudies[1].title}</a>
+        </li>
+        <li>
+          <a href="/#skills">{en.skillsHeading}</a>
+          <span aria-hidden="true"> / </span>
+          <a href="/pl/#skills" lang="pl">{pl.skillsHeading}</a>
+        </li>
+        <li>
+          <a href="/#experience">{en.experienceHeading}</a>
+          <span aria-hidden="true"> / </span>
+          <a href="/pl/#experience" lang="pl">{pl.experienceHeading}</a>
+        </li>
+      </ul>
     </div>
   </main>
 </BaseLayout>

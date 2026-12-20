@@ -1,1 +1,11 @@
-<a class="skip-link" href="#main">Skip to main content</a>
+---
+import type { Dictionary } from '../i18n';
+
+interface Props {
+  ui: Dictionary;
+}
+
+const { ui } = Astro.props;
+---
+
+<a class="skip-link" href="#main">{ui.skip}</a>
