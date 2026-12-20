@@ -1,9 +1,9 @@
 ---
-import type { SkillGroup as SkillGroupType } from '../data/site';
+import type { SkillGroupCopy } from '../i18n/types';
 import Prompt from './Prompt.astro';
 
 interface Props {
-  group: SkillGroupType;
+  group: SkillGroupCopy;
 }
 
 const { group } = Astro.props;

@@ -7,7 +7,9 @@ Personal site for **Krzysztof Borowiecki**. Live at [https://chriserus.com/](htt
 - [Astro](https://astro.build/) static HTML (no server runtime)
 - TypeScript
 - Self-hosted Inter and JetBrains Mono via Astro’s Fonts API (downloaded at build time, served from this origin; no Google Fonts runtime, no tracking)
-- Zero client JavaScript on published pages
+- English at `/` plus Polish at `/pl/`
+- Terminal Noir dark theme by default, optional light theme (persisted in `localStorage`)
+- Tiny progressive-enhancement script for the command palette (`Cmd+K` / `Ctrl+K` / `/`) and theme toggle. The site stays fully usable without JavaScript.
 
 ## Local development
 
@@ -34,7 +36,7 @@ npm run build
 
 Output is plain static files in `dist/`:
 
-- HTML pages (directory URLs with trailing slashes)
+- HTML pages (directory URLs with trailing slashes), including `/pl/` routes
 - Self-hosted fonts under `dist/_astro/`
 - `robots.txt`, `sitemap-index.xml`, `CNAME`, `.nojekyll`
 - `404.html` at the site root (copied from `404/index.html` for GitHub Pages)

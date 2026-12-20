@@ -1,0 +1,128 @@
+---
+import { person } from '../data/site';
+import type { Dictionary, Locale } from '../i18n';
+import { homePath, workPath, localizedPath } from '../i18n';
+
+interface Props {
+  ui: Dictionary;
+  locale: Locale;
+  path: string;
+}
+
+const { ui, locale, path } = Astro.props;
+const home = homePath(locale);
+const other = locale === 'en' ? 'pl' : 'en';
+const otherHref = localizedPath(path, other);
+const otherLabel = other === 'pl' ? 'PL' : 'EN';
+
+type Command = {
+  id: string;
+  group: string;
+  label: string;
+  href?: string;
+  action?: 'copy' | 'print' | 'theme' | 'help';
+  kbd?: string;
+  external?: boolean;
+};
+
+const commands: Command[] = [
+  { id: 'home', group: ui.paletteGroups.nav, label: ui.home, href: home, kbd: 'g h' },
+  ...ui.nav.map((item) => ({
+    id: item.id,
+    group: ui.paletteGroups.nav,
+    label: item.label,
+    href: `${home}${item.hash}`,
+  })),
+  ...ui.caseStudies.map((study) => ({
+    id: study.slug,
+    group: ui.paletteGroups.work,
+    label: study.title,
+    href: workPath(study.slug, locale),
+  })),
+  {
+    id: 'linkedin',
+    group: ui.paletteGroups.links,
+    label: 'LinkedIn',
+    href: person.linkedin,
+    external: true,
+  },
+  {
+    id: 'github',
+    group: ui.paletteGroups.links,
+    label: 'GitHub',
+    href: person.github,
+    external: true,
+  },
+  {
+    id: 'lang',
+    group: ui.paletteGroups.actions,
+    label: otherLabel,
+    href: otherHref,
+  },
+  { id: 'theme', group: ui.paletteGroups.actions, label: ui.themeToLight, action: 'theme' },
+  { id: 'copy', group: ui.paletteGroups.actions, label: ui.copyUrl, action: 'copy' },
+  { id: 'print', group: ui.paletteGroups.actions, label: ui.printPdf, action: 'print' },
+  { id: 'help', group: ui.paletteGroups.actions, label: ui.help, action: 'help', kbd: '?' },
+];
+---
+
+<dialog
+  id="command-palette"
+  class="cmd-dialog"
+  aria-labelledby="command-palette-title"
+  data-copy-label={ui.copyUrl}
+  data-copy-done={ui.copyUrlDone}
+  data-theme-light={ui.themeToLight}
+  data-theme-dark={ui.themeToDark}
+  data-help={ui.commandHint}
+>
+  <div class="cmd-chrome">
+    <p class="prompt" id="command-palette-title">
+      <span class="dollar" aria-hidden="true">$</span>{ui.commandTitle}
+    </p>
+    <button type="button" class="cmd-close" data-cmd-close aria-label="Escape">Esc</button>
+  </div>
+  <input
+    class="cmd-input"
+    type="search"
+    autocomplete="off"
+    spellcheck="false"
+    placeholder={ui.commandPlaceholder}
+    aria-controls="command-list"
+    data-cmd-input
+  />
+  <p class="cmd-status visually-hidden" data-cmd-status role="status"></p>
+  <ul class="cmd-list" id="command-list" role="listbox" data-cmd-list>
+    {
+      commands.map((command, index) => (
+        <li
+          class="cmd-item"
+          role="option"
+          id={`cmd-${command.id}`}
+          data-index={index}
+          data-label={`${command.label} ${command.group}`}
+        >
+          {command.href ? (
+            <a
+              href={command.href}
+              rel={command.external ? 'me noopener noreferrer' : undefined}
+              target={command.external ? '_blank' : undefined}
+            >
+              <span class="cmd-group">{command.group}</span>
+              <span class="cmd-label">{command.label}</span>
+              {command.kbd ? <kbd>{command.kbd}</kbd> : null}
+            </a>
+          ) : (
+            <button type="button" data-cmd-action={command.action}>
+              <span class="cmd-group">{command.group}</span>
+              <span class="cmd-label">{command.label}</span>
+              {command.kbd ? <kbd>{command.kbd}</kbd> : null}
+            </button>
+          )}
+        </li>
+      ))
+    }
+  </ul>
+  <p class="cmd-empty" hidden data-cmd-empty>{ui.commandEmpty}</p>
+  <p class="cmd-foot">{ui.commandHint}</p>
+</dialog>

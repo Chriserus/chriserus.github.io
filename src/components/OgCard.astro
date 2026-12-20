@@ -1,0 +1,24 @@
+---
+interface Props {
+  prompt: string;
+  title: string;
+  subtitle: string;
+  footLeft: string;
+}
+
+const { prompt, title, subtitle, footLeft } = Astro.props;
+---
+
+<div class="og">
+  <div class="inner">
+    <div>
+      <p class="prompt"><span>$</span>{prompt}</p>
+      <h1>{title}</h1>
+      <p class="role">{subtitle}</p>
+    </div>
+    <p class="foot">
+      <span>{footLeft}</span>
+      <strong>chriserus.com</strong>
+    </p>
+  </div>
+</div>

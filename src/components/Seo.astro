@@ -5,12 +5,10 @@ import {
   OG_IMAGE_WIDTH,
   OG_IMAGE_HEIGHT,
   OG_IMAGE_TYPE,
-  OG_LOCALE,
   PROFILE_FIRST_NAME,
   PROFILE_LAST_NAME,
   PROFILE_USERNAME,
   getPageSeo,
-  ogImageUrl,
 } from '../data/seo';
 
 interface Props {
@@ -22,7 +20,6 @@ interface Props {
 
 const path = Astro.props.path ?? '/';
 const seo = getPageSeo(path, Astro.props);
-const ogImage = ogImageUrl();
 const googleSiteVerification =
   Astro.props.googleSiteVerification ?? import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION;
 ---
@@ -40,11 +37,12 @@ const googleSiteVerification =
 }
 <meta property="og:type" content={seo.ogType} />
 <meta property="og:site_name" content={person.name} />
-<meta property="og:locale" content={OG_LOCALE} />
+<meta property="og:locale" content={seo.ogLocale} />
+<meta property="og:locale:alternate" content={seo.ogLocaleAlternate} />
 <meta property="og:title" content={seo.title} />
 <meta property="og:description" content={seo.description} />
 <meta property="og:url" content={seo.canonical} />
-<meta property="og:image" content={ogImage} />
+<meta property="og:image" content={seo.ogImage} />
 <meta property="og:image:width" content={String(OG_IMAGE_WIDTH)} />
 <meta property="og:image:height" content={String(OG_IMAGE_HEIGHT)} />
 <meta property="og:image:alt" content={seo.ogImageAlt} />
@@ -61,7 +59,18 @@ const googleSiteVerification =
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={seo.title} />
 <meta name="twitter:description" content={seo.description} />
-<meta name="twitter:image" content={ogImage} />
+<meta name="twitter:image" content={seo.ogImage} />
 <meta name="twitter:image:alt" content={seo.ogImageAlt} />
+{
+  seo.indexable ? (
+    <>
+      <link rel="alternate" hreflang="en" href={seo.hreflangEn} />
+      <link rel="alternate" hreflang="pl" href={seo.hreflangPl} />
+      <link rel="alternate" hreflang="x-default" href={seo.hreflangDefault} />
+    </>
+  ) : null
+}
 <link rel="me" href={person.linkedin} />
 <link rel="me" href={person.github} />
+<link rel="manifest" href="/site.webmanifest" />
+<link rel="alternate" type="text/plain" href="/llms.txt" title="LLM index" />

@@ -15,6 +15,13 @@ export default defineConfig({
   integrations: [
     sitemap({
       filter: (page) => sitemapPages.has(page),
+      i18n: {
+        defaultLocale: 'en',
+        locales: {
+          en: 'en-US',
+          pl: 'pl-PL',
+        },
+      },
       serialize(item) {
         return {
           ...item,

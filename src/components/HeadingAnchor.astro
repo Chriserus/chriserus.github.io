@@ -1,0 +1,15 @@
+---
+interface Props {
+  id: string;
+  label: string;
+  level?: 'h2' | 'h3';
+}
+
+const { id, label, level = 'h2' } = Astro.props;
+const Tag = level;
+---
+
+<Tag class="anchored-heading" id={id}>
+  <a class="anchor-link" href={`#${id}`} aria-label={label}>#</a>
+  <slot />
+</Tag>

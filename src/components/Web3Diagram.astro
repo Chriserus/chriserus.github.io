@@ -1,0 +1,89 @@
+---
+import type { Dictionary } from '../i18n';
+
+interface Props {
+  ui: Dictionary;
+}
+
+const { ui } = Astro.props;
+---
+
+<figure class="figure" aria-label={ui.contributionTitle} aria-describedby="contrib-caption">
+  <p class="visually-hidden">{ui.contributionTitle}. {ui.contributionDescription}</p>
+  <svg
+    class="arch-svg arch-wide"
+    viewBox="0 0 920 350"
+    width="920"
+    height="350"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <rect class="arch-bg" width="920" height="420" rx="8"></rect>
+    <text class="arch-kicker" x="40" y="42">{ui.contribKicker}</text>
+    {
+      ui.contribPrimary.map((node, i) => {
+        const x = 40 + (i % 4) * 220;
+        const y = 64;
+        return (
+          <>
+            <rect class="arch-box" x={x} y={y} width="200" height="90" rx="6" />
+            <text class="arch-lbl" x={x + 16} y={y + 38}>
+              {node.label}
+            </text>
+            <text class="arch-sub" x={x + 16} y={y + 62}>
+              {node.sub}
+            </text>
+          </>
+        );
+      })
+    }
+    <text class="arch-kicker" x="40" y="200">{ui.olderWork}</text>
+    {
+      ui.contribOlder.map((node, i) => {
+        const x = 40 + i * 293;
+        const y = 220;
+        return (
+          <>
+            <rect class="arch-soft" x={x} y={y} width="273" height="90" rx="6" />
+            <text class="arch-lbl" x={x + 16} y={y + 38}>
+              {node.label}
+            </text>
+            <text class="arch-sub" x={x + 16} y={y + 62}>
+              {node.sub}
+            </text>
+          </>
+        );
+      })
+    }
+  </svg>
+
+  <svg
+    class="arch-svg arch-narrow"
+    viewBox="0 0 360 820"
+    width="360"
+    height="820"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <rect class="arch-bg" width="360" height="820" rx="8"></rect>
+    <text class="arch-kicker" x="24" y="40">{ui.contribKicker}</text>
+    {
+      [...ui.contribPrimary, ...ui.contribOlder].map((node, i) => {
+        const y = 56 + i * 100;
+        const soft = i >= ui.contribPrimary.length;
+        return (
+          <>
+            <rect class={soft ? 'arch-soft' : 'arch-box'} x="24" y={y} width="312" height="84" rx="6" />
+            <text class="arch-lbl" x="40" y={y + 34}>
+              {node.label}
+            </text>
+            <text class="arch-sub" x="40" y={y + 58}>
+              {node.sub}
+            </text>
+          </>
+        );
+      })
+    }
+  </svg>
+  <figcaption id="contrib-caption">{ui.contributionCaption}</figcaption>
+</figure>

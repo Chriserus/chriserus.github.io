@@ -5,6 +5,9 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Seo from '../components/Seo.astro';
 import JsonLd from '../components/JsonLd.astro';
+import CommandPalette from '../components/CommandPalette.astro';
+import { t, localeFromPath } from '../i18n';
+import { THEME_STORAGE_KEY, THEME_COLOR_DARK, THEME_COLOR_LIGHT } from '../data/site';
 import '../styles/global.css';
 
 interface Props {
@@ -13,19 +16,24 @@ interface Props {
   path?: string;
   current?: 'home' | 'work';
   googleSiteVerification?: string;
+  readingProgress?: boolean;
 }
 
 const {
   title,
   description,
-  path,
+  path = '/',
   current = 'home',
   googleSiteVerification,
+  readingProgress = false,
 } = Astro.props;
+
+const locale = localeFromPath(path);
+const ui = t(locale);
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={ui.htmlLang} data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -39,15 +47,33 @@ const {
       googleSiteVerification={googleSiteVerification}
     />
     <JsonLd path={path} title={title} description={description} />
+    <script is:inline define:vars={{ THEME_STORAGE_KEY, THEME_COLOR_LIGHT, THEME_COLOR_DARK }}>
+      (function () {
+        document.documentElement.classList.add('js');
+        var theme = 'dark';
+        try {
+          var stored = localStorage.getItem(THEME_STORAGE_KEY);
+          if (stored === 'light' || stored === 'dark') theme = stored;
+        } catch (e) {}
+        document.documentElement.setAttribute('data-theme', theme);
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', theme === 'light' ? THEME_COLOR_LIGHT : THEME_COLOR_DARK);
+      })();
+    </script>
     <Font cssVariable="--font-inter" preload />
     <Font cssVariable="--font-jetbrains" />
   </head>
   <body>
+    {readingProgress ? <div class="reading-progress" aria-hidden="true"></div> : null}
     <div class="site-wrap">
-      <SkipLink />
-      <Header current={current} />
+      <SkipLink ui={ui} />
+      <Header ui={ui} locale={locale} path={path} current={current} />
       <slot />
-      <Footer />
+      <Footer ui={ui} />
     </div>
+    <CommandPalette ui={ui} locale={locale} path={path} />
+    <script>
+      import '../scripts/enhance.ts';
+    </script>
   </body>
 </html>

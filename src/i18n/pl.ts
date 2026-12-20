@@ -1,0 +1,206 @@
+import type { Dictionary } from './types';
+
+export const pl: Dictionary = {
+  htmlLang: 'pl',
+  ogLocale: 'pl_PL',
+  ogLocaleAlternate: 'en_US',
+  skip: 'Przejdź do treści',
+  languageNav: 'Język',
+  themeToLight: 'Użyj jasnego motywu',
+  themeToDark: 'Użyj ciemnego motywu',
+  commandOpen: 'Otwórz paletę poleceń',
+  commandTitle: 'Paleta poleceń',
+  commandPlaceholder: 'Wpisz polecenie',
+  commandEmpty: 'Brak pasujących poleceń',
+  commandHint: 'Enter uruchamia. Escape zamyka.',
+  copyUrl: 'Kopiuj adres strony',
+  copyUrlDone: 'Skopiowano adres strony',
+  printPdf: 'Drukuj lub zapisz PDF',
+  help: 'Pomoc',
+  home: 'Strona główna',
+  backToWork: 'Wróć do wybranych prac',
+  readCase: 'Czytaj studium przypadku',
+  nextCase: 'Następne studium przypadku',
+  prevCase: 'Poprzednie studium przypadku',
+  overview: 'Przegląd',
+  architecture: 'Architektura logiczna',
+  architectureTitle: 'Architektura logiczna self-hosted platformy smart-home',
+  architectureDescription:
+    'Układ ogólny: host wirtualizacji Proxmox pod Home Assistant core i Frigate NVR z detekcją obiektów; urządzenia ESPHome, w tym proxy Bluetooth; urządzenia Zigbee i Shelly; sieć UniFi; pulpity e-ink; Cloudflare Worker do zewnętrznego monitoringu dostępności; agenci AI wspierający operacje. Bez adresów, nazw hostów i topologii bezpieczeństwa.',
+  architectureCaption:
+    'Tylko komponenty logiczne. Bez nazw hostów, adresów, rozmieszczenia kamer i projektu bezpieczeństwa.',
+  contributionMap: 'Mapa wkładów',
+  contributionTitle: 'Mapa wkładów open source w Web3',
+  contributionDescription:
+    'Ponad 200 zmergowanych pull requestów w ekosystemie Camino (Chain4Travel): wallet, SDK, suite, a także CryptoBlades i aptos-core, plus integracje społeczności Home Assistant. Wcześniejsze, zakończone prace Web3 obejmują Riveted Technology, CryptoBlades i Chain4Travel.',
+  contributionCaption: 'Obszary wkładu z opublikowanych prac. Bez dodatkowych twierdzeń o projektach.',
+  contribKicker: 'Ponad 200 zmergowanych pull requestów',
+  olderWork: 'Wcześniejsze, zakończone prace Web3',
+  codeAndPrs: 'Kod i pull requesty:',
+  notFoundTitle: 'Nie znaleziono strony',
+  notFoundBody: 'Ta ścieżka nie istnieje na tej stronie.',
+  notFoundHint: 'Przydatne ścieżki',
+  returnHome: 'Wróć na stronę główną',
+  breadcrumbHome: 'Strona główna',
+  breadcrumbWork: 'Wybrane prace',
+  primaryNav: 'Główne',
+  socialNav: 'Profile społecznościowe',
+  newTab: '(otwiera się w nowej karcie)',
+  sectionLink: 'Link do tej sekcji',
+  skillsHeading: 'Umiejętności',
+  workHeading: 'Wybrane prace',
+  experienceHeading: 'Doświadczenie',
+  educationHeading: 'Edukacja i certyfikacja',
+  languagesHeading: 'Języki',
+  metaTitleHome: 'Krzysztof Borowiecki - Senior Fullstack Engineer, Wrocław',
+  metaDescriptionHome:
+    'Senior Fullstack Engineer (Java, TypeScript) z blockchainem. Korporacyjne backendy, aplikacje webowe, Web3 i procesy wspierane przez AI. Wrocław, Polska.',
+  metaTitleSmartHome: 'Self-hosted platforma smart-home - Krzysztof Borowiecki',
+  metaDescriptionSmartHome:
+    'Self-hosted platforma smart-home: Home Assistant, Frigate NVR, ESPHome, Proxmox, UniFi, Zigbee i Shelly, monitoring dostępności, pulpity e-ink i agenci AI.',
+  metaTitleWeb3: 'Wkłady open source w Web3 - Krzysztof Borowiecki',
+  metaDescriptionWeb3:
+    'Wkłady open source w Web3: ponad 200 zmergowanych pull requestów w Camino, CryptoBlades, aptos-core i integracjach społeczności Home Assistant.',
+  metaTitle404: 'Nie znaleziono strony na chriserus.com - Krzysztof Borowiecki',
+  metaDescription404:
+    'Tej strony nie ma na chriserus.com. Wróć na stronę główną Krzysztofa Borowieckiego, Senior Fullstack Engineer (Java, TypeScript) z blockchainem, Wrocław, Polska.',
+  jobTitle: 'Senior Fullstack Engineer (Java, TypeScript) z blockchainem',
+  location: 'Wrocław, Polska',
+  experienceLine: 'Ponad 8 lat doświadczenia komercyjnego od 2018',
+  summary:
+    'Buduje korporacyjne backendy i aplikacje webowe w Java/Spring Boot oraz React/TypeScript, a także smart kontrakty i narzędzia Web3. Korzysta z inżynierskich procesów wspieranych przez AI oraz agentów kodujących w developmentcie, code review i self-hosted automatyzacji.',
+  independentLine: 'Niezależny inżynier oprogramowania B2B (ChriserusSoftware) od 2021.',
+  smartHomeBody: [
+    'Osobista self-hosted platforma smart-home. Opiera się na Home Assistant core, z Frigate NVR do detekcji obiektów, urządzeniami ESPHome (na przykład proxy Bluetooth), hostem wirtualizacji Proxmox i segmentowaną siecią UniFi.',
+    'Urządzenia polowe obejmują sprzęt Zigbee i Shelly. Zewnętrzny monitoring dostępności działa przez Cloudflare Worker. Pulpity e-ink pokazują status, a agenci AI pomagają w operacjach.',
+    'Ta strona opisuje wyłącznie logiczne bloki składowe. Nie zawiera adresów, nazw hostów, rozmieszczenia kamer ani projektu bezpieczeństwa.',
+  ],
+  web3Intro:
+    'Ponad 200 zmergowanych pull requestów w ekosystemie Camino firmy Chain4Travel (wallet, SDK, suite), CryptoBlades i aptos-core, plus integracje społeczności Home Assistant.',
+  web3Github: 'Kod i pull requesty:',
+  olderWorkItems: [
+    'Riveted Technology: gra Web3 na BNB Smart Chain',
+    'CryptoBlades',
+    'Chain4Travel: portfel blockchain Camino i SDK',
+  ],
+  archNodes: [
+    { id: 'unifi', label: 'Sieć UniFi', sub: 'segmentowana sieć domowa', soft: true },
+    { id: 'eink', label: 'Pulpity e-ink', sub: 'wyświetlacze statusu' },
+    { id: 'cf', label: 'Cloudflare Worker', sub: 'zewnętrzny monitoring dostępności' },
+    { id: 'esphome', label: 'Urządzenia ESPHome', sub: 'np. proxy Bluetooth' },
+    { id: 'ha', label: 'Home Assistant core', sub: 'centrum automatyzacji' },
+    { id: 'frigate', label: 'Frigate NVR', sub: 'detekcja obiektów' },
+    { id: 'field', label: 'Zigbee i Shelly', sub: 'urządzenia polowe' },
+    { id: 'agents', label: 'Agenci AI', sub: 'wspierają operacje' },
+    { id: 'proxmox', label: 'Host wirtualizacji Proxmox', sub: 'uruchamia self-hosted serwisy', soft: true },
+  ],
+  contribPrimary: [
+    { label: 'Ekosystem Camino', sub: 'wallet, SDK, suite' },
+    { label: 'CryptoBlades', sub: 'zmergowane PR' },
+    { label: 'aptos-core', sub: 'zmergowane PR' },
+    { label: 'Home Assistant', sub: 'integracje społeczności' },
+  ],
+  contribOlder: [
+    { label: 'Riveted Technology', sub: 'gra Web3 na BNB Smart Chain' },
+    { label: 'CryptoBlades', sub: 'wcześniejsza, zakończona praca' },
+    { label: 'Chain4Travel', sub: 'portfel Camino i SDK' },
+  ],
+  skillGroups: [
+    {
+      id: 'backend',
+      label: 'Backend',
+      command: 'skills --group backend',
+      skills: ['Java', 'Spring Boot', 'Microservices', 'REST', 'PostgreSQL', 'Node.js', 'Kafka', 'RabbitMQ', 'Hibernate'],
+    },
+    {
+      id: 'frontend',
+      label: 'Frontend',
+      command: 'skills --group frontend',
+      skills: ['React', 'TypeScript', 'Redux', 'Vue', 'Angular'],
+    },
+    {
+      id: 'cloud',
+      label: 'Chmura i DevOps',
+      command: 'skills --group cloud',
+      skills: ['AWS', 'Docker', 'Jenkins'],
+    },
+    {
+      id: 'web3',
+      label: 'Web3',
+      command: 'skills --group web3',
+      skills: ['Solidity', 'smart kontrakty', 'Web3j'],
+    },
+    {
+      id: 'practices',
+      label: 'Praktyki',
+      command: 'skills --group practices',
+      skills: ['Scrum/Kanban', 'tech lead i mentoring', 'testy z Selenium/Cucumber'],
+    },
+    {
+      id: 'ai',
+      label: 'AI i narzędzia',
+      command: 'skills --group ai',
+      skills: [
+        'development wspierany przez AI',
+        'agenci kodujący',
+        'integracje MCP',
+        'automatyzacja procesów LLM',
+      ],
+    },
+  ],
+  caseStudies: [
+    {
+      slug: 'smart-home',
+      title: 'Self-hosted platforma smart-home',
+      kind: 'Projekt osobisty',
+      summary:
+        'Home Assistant core z Frigate NVR, urządzeniami ESPHome, hostem Proxmox, siecią UniFi, urządzeniami Zigbee i Shelly, zewnętrznym monitoringiem dostępności, pulpitami e-ink i agentami AI wspierającymi operacje.',
+      seoDescription:
+        'Osobista self-hosted platforma smart-home: Home Assistant, Frigate NVR, ESPHome, Proxmox, UniFi, Zigbee i Shelly, monitoring dostępności, pulpity e-ink i agenci AI.',
+      ogImageAlt: 'Self-hosted platforma smart-home, Krzysztof Borowiecki',
+    },
+    {
+      slug: 'web3',
+      title: 'Wkłady open source w Web3',
+      kind: 'Open source',
+      summary:
+        'Ponad 200 zmergowanych pull requestów w ekosystemie Camino firmy Chain4Travel, CryptoBlades i aptos-core, plus integracje społeczności Home Assistant. Wcześniejsze, zakończone prace Web3 obejmują Riveted Technology, CryptoBlades i Chain4Travel.',
+      seoDescription:
+        'Wkłady open source w Web3: ponad 200 zmergowanych pull requestów w Camino, CryptoBlades, aptos-core i integracjach społeczności Home Assistant.',
+      ogImageAlt: 'Wkłady open source w Web3, Krzysztof Borowiecki',
+    },
+  ],
+  experienceCards: [
+    {
+      domain: 'Produkt SaaS',
+      body: 'Budował i rozwijał produkt do zarządzania incydentami i kryzysami w obszarze bezpieczeństwa publicznego, w tym moduły takie jak konfigurowalne formularze i mobilne zarządzanie zdarzeniami, w React, Java i Spring Boot. Brał udział w decyzjach projektowych i architektonicznych dla mikrousług i aplikacji webowych oraz wdrażał i utrzymywał nowe funkcje.',
+    },
+    {
+      domain: 'Blockchain i dApps',
+      body: 'Projektował architekturę i rozwijał aplikacje blockchain full stack, które łączyły smart kontrakty Solidity z serwisami frontend i backend, w TypeScript, React, Node.js, AWS i REST. Jako Tech Lead w Riveted Technology prowadził prace nad dużą grą play to earn Web3 na Binance Smart Chain, w tym funkcje smart kontraktów oraz warstwę aplikacyjną komunikującą się z kontraktami i serwisami backend; w Chain4Travel budował biblioteki frontendowe dla łańcucha Camino oraz dodawał funkcje i utrzymywał Camino Wallet.',
+    },
+  ],
+  education: [
+    'AWS Certified Developer, Associate (2021)',
+    'Domain Driven Design (Bottega, 2019)',
+    'inż. Elektronika / BSc Eng., Politechnika Wrocławska',
+    'Studia: Informatyka stosowana, Politechnika Warszawska',
+  ],
+  languages: [
+    { name: 'Polski', level: 'ojczysty' },
+    { name: 'Angielski', level: 'C1' },
+    { name: 'Niemiecki', level: 'B1' },
+  ],
+  nav: [
+    { id: 'skills', hash: '#skills', label: 'Umiejętności' },
+    { id: 'work', hash: '#work', label: 'Prace' },
+    { id: 'experience', hash: '#experience', label: 'Doświadczenie' },
+    { id: 'education', hash: '#education', label: 'Edukacja' },
+  ],
+  paletteGroups: {
+    nav: 'Nawigacja',
+    work: 'Studia przypadków',
+    links: 'Profile',
+    actions: 'Akcje',
+  },
+};

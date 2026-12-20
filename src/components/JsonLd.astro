@@ -1,21 +1,14 @@
 ---
-import {
-  SITE_URL,
-  person,
-  skillGroups,
-  languages,
-  education,
-  caseStudies,
-} from '../data/site';
+import { SITE_URL, person } from '../data/site';
 import {
   PERSON_ID,
   WEBSITE_ID,
-  WEBPAGE_ID,
-  SITE_LANGUAGE,
+  SITE_LANGUAGE_EN,
   getPageSeo,
-  ogImageUrl,
   canonicalUrl,
+  webpageId,
 } from '../data/seo';
+import { t, homePath, workPath, englishPath } from '../i18n';
 
 interface Props {
   path?: string;
@@ -25,15 +18,21 @@ interface Props {
 
 const path = Astro.props.path ?? '/';
 const seo = getPageSeo(path, Astro.props);
-const image = ogImageUrl();
-const knowsAbout = skillGroups.flatMap((group) => [...group.skills]);
+const ui = t(seo.locale);
+const image = seo.ogImage;
+const knowsAbout = ui.skillGroups.flatMap((group) => [...group.skills]);
+const pageLanguage = seo.locale;
+const alumni =
+  seo.locale === 'pl'
+    ? 'Politechnika Wrocławska'
+    : 'Wrocław University of Science and Technology';
 
 const website = {
   '@type': 'WebSite',
   '@id': WEBSITE_ID,
   url: `${SITE_URL}/`,
   name: person.name,
-  inLanguage: SITE_LANGUAGE,
+  inLanguage: [SITE_LANGUAGE_EN, 'pl'],
   publisher: { '@id': PERSON_ID },
 };
 
@@ -44,8 +43,8 @@ const personNode = {
   alternateName: 'Chriserus',
   url: `${SITE_URL}/`,
   image,
-  jobTitle: person.jobTitle,
-  description: person.summary,
+  jobTitle: ui.jobTitle,
+  description: ui.summary,
   address: {
     '@type': 'PostalAddress',
     addressLocality: 'Wrocław',
@@ -53,21 +52,21 @@ const personNode = {
   },
   sameAs: [person.linkedin, person.github],
   knowsAbout,
-  knowsLanguage: languages.map((language) => language.name),
+  knowsLanguage: ui.languages.map((language) => language.name),
   alumniOf: [
     {
       '@type': 'CollegeOrUniversity',
-      name: 'Wrocław University of Science and Technology',
+      name: alumni,
     },
   ],
   hasCredential: [
     {
       '@type': 'EducationalOccupationalCredential',
-      name: education[0],
+      name: ui.education[0],
     },
     {
       '@type': 'EducationalOccupationalCredential',
-      name: education[1],
+      name: ui.education[1],
     },
   ],
   worksFor: {
@@ -77,22 +76,23 @@ const personNode = {
 };
 
 const graph: Record<string, unknown>[] = [website, personNode];
+const enPath = englishPath(seo.path);
 
-if (seo.path === '/') {
+if (enPath === '/') {
   graph.push({
     '@type': 'ProfilePage',
-    '@id': WEBPAGE_ID,
-    url: `${SITE_URL}/`,
+    '@id': webpageId(seo.path),
+    url: canonicalUrl(seo.path),
     name: seo.title,
     isPartOf: { '@id': WEBSITE_ID },
     mainEntity: { '@id': PERSON_ID },
-    inLanguage: SITE_LANGUAGE,
+    inLanguage: pageLanguage,
   });
 }
 
-const study = caseStudies.find((item) => item.href === seo.path);
+const study = ui.caseStudies.find((item) => workPath(item.slug, seo.locale) === seo.path);
 if (study) {
-  const articleUrl = canonicalUrl(study.href);
+  const articleUrl = canonicalUrl(study ? workPath(study.slug, seo.locale) : seo.path);
   graph.push({
     '@type': 'TechArticle',
     headline: study.title,
@@ -101,7 +101,7 @@ if (study) {
     author: { '@id': PERSON_ID },
     publisher: { '@id': PERSON_ID },
     image,
-    inLanguage: SITE_LANGUAGE,
+    inLanguage: pageLanguage,
   });
   graph.push({
     '@type': 'BreadcrumbList',
@@ -109,14 +109,14 @@ if (study) {
       {
         '@type': 'ListItem',
         position: 1,
-        name: 'Home',
-        item: `${SITE_URL}/`,
+        name: ui.breadcrumbHome,
+        item: canonicalUrl(homePath(seo.locale)),
       },
       {
         '@type': 'ListItem',
         position: 2,
-        name: 'Selected work',
-        item: `${SITE_URL}/#work`,
+        name: ui.breadcrumbWork,
+        item: `${canonicalUrl(homePath(seo.locale))}#work`,
       },
       {
         '@type': 'ListItem',
@@ -132,6 +132,7 @@ const data = {
   '@context': 'https://schema.org',
   '@graph': graph,
 };
+
 ---
 
 <script is:inline type="application/ld+json" set:html={JSON.stringify(data)} />

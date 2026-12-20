@@ -1,16 +1,18 @@
 ---
-import type { CaseStudy } from '../data/site';
+import type { CaseStudyCopy } from '../i18n/types';
 
 interface Props {
-  study: CaseStudy;
+  study: CaseStudyCopy;
+  href: string;
+  readLabel: string;
 }
 
-const { study } = Astro.props;
+const { study, href, readLabel } = Astro.props;
 ---
 
-<a class="case-card" href={study.href}>
+<a class="case-card" href={href}>
   <p class="kicker">{study.kind}</p>
   <h3>{study.title}</h3>
   <p>{study.summary}</p>
-  <span class="more">Read case study →</span>
+  <span class="more">{readLabel} →</span>
 </a>

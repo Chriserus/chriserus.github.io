@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Prompt from '../../../components/Prompt.astro';
+import ArchitectureDiagram from '../../../components/ArchitectureDiagram.astro';
+import HeadingAnchor from '../../../components/HeadingAnchor.astro';
+import CasePager from '../../../components/CasePager.astro';
+import { t, homePath } from '../../../i18n';
+
+const locale = 'pl' as const;
+const ui = t(locale);
+const study = ui.caseStudies[0];
+---
+
+<BaseLayout current="work" path="/pl/work/smart-home/" readingProgress>
+  <main id="main">
+    <article class="page-hero" aria-labelledby="case-title">
+      <div class="section-inner">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <ol>
+            <li><a href={homePath(locale)}>{ui.breadcrumbHome}</a></li>
+            <li><a href={`${homePath(locale)}#work`}>{ui.breadcrumbWork}</a></li>
+            <li aria-current="page">{study.title}</li>
+          </ol>
+        </nav>
+        <Prompt command="cat work/smart-home" />
+        <p class="kicker">{study.kind}</p>
+        <h1 id="case-title">{study.title}</h1>
+        <HeadingAnchor id="overview" label={ui.sectionLink}>{ui.overview}</HeadingAnchor>
+        <div class="prose">
+          {ui.smartHomeBody.map((paragraph) => <p>{paragraph}</p>)}
+        </div>
+        <HeadingAnchor id="architecture" label={ui.sectionLink}>{ui.architecture}</HeadingAnchor>
+        <ArchitectureDiagram ui={ui} />
+        <CasePager ui={ui} locale={locale} slug="smart-home" />
+      </div>
+    </article>
+  </main>
+</BaseLayout>

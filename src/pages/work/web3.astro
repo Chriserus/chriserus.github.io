@@ -1,45 +1,50 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Prompt from '../../components/Prompt.astro';
-import { caseStudies, person } from '../../data/site';
+import HeadingAnchor from '../../components/HeadingAnchor.astro';
+import CasePager from '../../components/CasePager.astro';
+import Web3Diagram from '../../components/Web3Diagram.astro';
+import { t, homePath } from '../../i18n';
+import { person } from '../../data/site';
 
-const study = caseStudies[1];
+const locale = 'en' as const;
+const ui = t(locale);
+const study = ui.caseStudies[1];
 ---
 
-<BaseLayout current="work" path={study.href}>
+<BaseLayout current="work" path="/work/web3/" readingProgress>
   <main id="main">
     <article class="page-hero" aria-labelledby="case-title">
       <div class="section-inner">
         <nav class="crumbs" aria-label="Breadcrumb">
           <ol>
-            <li><a href="/">Home</a></li>
-            <li><a href="/#work">Selected work</a></li>
+            <li><a href={homePath(locale)}>{ui.breadcrumbHome}</a></li>
+            <li><a href={`${homePath(locale)}#work`}>{ui.breadcrumbWork}</a></li>
             <li aria-current="page">{study.title}</li>
           </ol>
         </nav>
         <Prompt command="git log --merges" />
         <p class="kicker">{study.kind}</p>
         <h1 id="case-title">{study.title}</h1>
-        <h2 class="visually-hidden">Overview</h2>
+        <HeadingAnchor id="overview" label={ui.sectionLink}>{ui.overview}</HeadingAnchor>
         <div class="prose">
+          <p>{ui.web3Intro}</p>
           <p>
-            200+ merged pull requests across Chain4Travel's Camino ecosystem (wallet, SDK,
-            suite), CryptoBlades and aptos-core, plus Home Assistant community integrations.
-          </p>
-          <p>Older finished Web3 work:</p>
-          <ul>
-            <li>Riveted Technology: Web3 game on BNB Smart Chain</li>
-            <li>CryptoBlades</li>
-            <li>Chain4Travel: Camino blockchain wallet and SDKs</li>
-          </ul>
-          <p>
-            Code and pull requests:{' '}
-            <a href={person.github} rel="me noopener noreferrer" target="_blank">github.com/Chriserus</a>.
+            {ui.codeAndPrs}{' '}
+            <a href={person.github} rel="me noopener noreferrer" target="_blank">
+              {person.githubLabel} <span class="visually-hidden">{ui.newTab}</span>
+            </a>.
           </p>
         </div>
-        <p>
-          <a class="back-link" href="/#work">← Back to selected work</a>
-        </p>
+        <HeadingAnchor id="contributions" label={ui.sectionLink}>{ui.contributionMap}</HeadingAnchor>
+        <Web3Diagram ui={ui} />
+        <HeadingAnchor id="older-work" label={ui.sectionLink}>{ui.olderWork}</HeadingAnchor>
+        <div class="prose">
+          <ul>
+            {ui.olderWorkItems.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+        <CasePager ui={ui} locale={locale} slug="web3" />
       </div>
     </article>
   </main>
