@@ -12,8 +12,8 @@ English is the default language. Polish pages live under `/pl/`.
 - [Self-hosted smart-home platform](https://chriserus.com/work/smart-home/): Personal project. Home Assistant core with Frigate NVR, ESPHome devices, a Proxmox host, UniFi networking, Zigbee and Shelly devices, external uptime monitoring, e-ink dashboards, and AI agents assisting with operations.
 - [Open-source Web3 contributions](https://chriserus.com/work/web3/): Open source. 200+ merged pull requests across Chain4Travel's Camino ecosystem, CryptoBlades and aptos-core, plus Home Assistant community integrations. Older finished Web3 work includes Riveted Technology, CryptoBlades, and Chain4Travel.
 - [Strona główna](https://chriserus.com/pl/): Portfolio Krzysztofa Borowieckiego (Chriserus), język polski
-- [Self-hosted platforma smart-home](https://chriserus.com/pl/work/smart-home/): Projekt osobisty. Home Assistant core z Frigate NVR, urządzeniami ESPHome, hostem Proxmox, siecią UniFi, urządzeniami Zigbee i Shelly, zewnętrznym monitoringiem dostępności, pulpitami e-ink i agentami AI wspierającymi operacje.
-- [Wkłady open source w Web3](https://chriserus.com/pl/work/web3/): Open source. Ponad 200 zmergowanych pull requestów w ekosystemie Camino firmy Chain4Travel, CryptoBlades i aptos-core, plus integracje społeczności Home Assistant. Wcześniejsze, zakończone prace Web3 obejmują Riveted Technology, CryptoBlades i Chain4Travel.
+- [Self-hosted platforma smart home](https://chriserus.com/pl/work/smart-home/): Projekt osobisty. Home Assistant core z Frigate NVR, urządzeniami ESPHome, hostem Proxmox, siecią UniFi, urządzeniami Zigbee i Shelly, zewnętrznym monitoringiem dostępności, ekranami e-ink i agentami AI wspierającymi obsługę.
+- [Open source w Web3](https://chriserus.com/pl/work/web3/): Open source. Ponad 200 zmergowanych pull requestów w ekosystemie Camino firmy Chain4Travel, CryptoBlades i aptos-core, plus integracje społeczności Home Assistant. Wcześniejsze projekty Web3 obejmują Riveted Technology, CryptoBlades i Chain4Travel.
 
 ## Skills
 
