@@ -7,6 +7,7 @@ import {
   getPageSeo,
   canonicalUrl,
   webpageId,
+  ogImageUrl,
 } from '../data/seo';
 import { t, homePath, workPath, englishPath } from '../i18n';
 
@@ -20,6 +21,7 @@ const path = Astro.props.path ?? '/';
 const seo = getPageSeo(path, Astro.props);
 const ui = t(seo.locale);
 const image = seo.ogImage;
+const personImage = ogImageUrl(homePath(seo.locale));
 const knowsAbout = ui.skillGroups.flatMap((group) => [...group.skills]);
 const pageLanguage = seo.locale;
 const alumni =
@@ -42,7 +44,7 @@ const personNode = {
   name: person.name,
   alternateName: 'Chriserus',
   url: `${SITE_URL}/`,
-  image,
+  image: personImage,
   jobTitle: ui.jobTitle,
   description: ui.summary,
   address: {
@@ -92,6 +94,7 @@ if (enPath === '/') {
     '@id': webpageId(seo.path),
     url: canonicalUrl(seo.path),
     name: seo.title,
+    description: seo.description,
     isPartOf: { '@id': WEBSITE_ID },
     mainEntity: { '@id': PERSON_ID },
     inLanguage: pageLanguage,
@@ -103,9 +106,11 @@ if (study) {
   const articleUrl = canonicalUrl(study ? workPath(study.slug, seo.locale) : seo.path);
   graph.push({
     '@type': 'TechArticle',
+    '@id': webpageId(seo.path),
     headline: study.title,
     description: seo.description,
     url: articleUrl,
+    mainEntityOfPage: articleUrl,
     author: { '@id': PERSON_ID },
     publisher: { '@id': PERSON_ID },
     image,
@@ -123,12 +128,6 @@ if (study) {
       {
         '@type': 'ListItem',
         position: 2,
-        name: ui.breadcrumbWork,
-        item: `${canonicalUrl(homePath(seo.locale))}#work`,
-      },
-      {
-        '@type': 'ListItem',
-        position: 3,
         name: study.title,
         item: articleUrl,
       },

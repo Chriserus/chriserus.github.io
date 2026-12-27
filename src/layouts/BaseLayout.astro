@@ -60,7 +60,7 @@ const ui = t(locale);
         if (meta) meta.setAttribute('content', theme === 'light' ? THEME_COLOR_LIGHT : THEME_COLOR_DARK);
       })();
     </script>
-    <Font cssVariable="--font-inter" preload />
+    <Font cssVariable="--font-inter" preload={[{ subset: 'latin' }]} />
     <Font cssVariable="--font-jetbrains" />
   </head>
   <body>

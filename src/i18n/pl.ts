@@ -63,7 +63,7 @@ export const pl: Dictionary = {
   downloadCv: 'Pobierz CV (PDF)',
   metaTitleHome: 'Krzysztof Borowiecki - Senior Fullstack Engineer, Wrocław',
   metaDescriptionHome:
-    'Senior Fullstack Engineer (Java, TypeScript) z doświadczeniem w blockchain. Systemy backendowe, aplikacje webowe, Web3 i procesy wspierane przez AI. Wrocław, Polska.',
+    'Senior Fullstack Engineer (Java, TypeScript) z blockchain. Systemy backendowe, aplikacje webowe, Web3 i procesy wspierane przez AI. Wrocław, Polska.',
   metaTitleSmartHome: 'Self-hosted platforma smart home - Krzysztof Borowiecki',
   metaDescriptionSmartHome:
     'Self-hosted platforma smart home: Home Assistant, Frigate NVR, ESPHome, Proxmox, UniFi, Zigbee i Shelly, monitoring dostępności, ekrany e-ink i agenci AI.',
@@ -72,10 +72,10 @@ export const pl: Dictionary = {
     'Open source w Web3: ponad 200 zmergowanych pull requestów w Camino, CryptoBlades, aptos-core i integracjach społeczności Home Assistant.',
   metaTitleJavaBackend: 'Mikrousługi Java i Spring Boot - Krzysztof Borowiecki',
   metaDescriptionJavaBackend:
-    'Zakończone prace nad aplikacjami webowymi z architekturą mikrousług: Java, Spring Boot, Spring Data, Hibernate, RabbitMQ, Oracle SQL oraz frontendy Vue.js i TypeScript.',
+    'Zakończone prace nad mikrousługami Java i Spring Boot: Spring Data, Hibernate, RabbitMQ, Oracle SQL oraz Vue.js i TypeScript.',
   metaTitle404: 'Nie znaleziono strony - chriserus.com',
   metaDescription404:
-    'Szukana strona nie istnieje w serwisie chriserus.com. Wróć na stronę główną Krzysztofa Borowieckiego, Senior Fullstack Engineer (Java, TypeScript), Wrocław, Polska.',
+    'Szukana strona nie istnieje na chriserus.com. Wróć na stronę główną Krzysztofa Borowieckiego, Senior Fullstack Engineer (Java, TypeScript), Wrocław.',
   jobTitle: 'Senior Fullstack Engineer (Java, TypeScript) z doświadczeniem w blockchain',
   location: 'Wrocław, Polska',
   experienceLine: 'Ponad 8 lat doświadczenia komercyjnego (od 2018 r.)',
