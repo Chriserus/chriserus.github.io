@@ -6,6 +6,8 @@ export const person = {
   github: 'https://github.com/Chriserus',
   githubLabel: 'github.com/Chriserus',
   x: 'https://x.com/Chriserus',
+  xLabel: 'X',
+  xLabelFull: 'X (@Chriserus)',
 } as const;
 
 export const THEME_STORAGE_KEY = 'chriserus-theme';
