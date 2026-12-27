@@ -391,6 +391,8 @@ main {
 .section {
   padding-block: 2.75rem;
   border-top: 1px solid var(--line);
+  content-visibility: auto;
+  contain-intrinsic-size: auto 24rem;
 }
 
 .section h2 {
@@ -667,6 +669,8 @@ a.case-card:hover .more {
   background: var(--bg-card);
   border: 1px solid var(--line);
   border-radius: var(--radius);
+  content-visibility: auto;
+  contain-intrinsic-size: auto 32rem;
 }
 
 .figure figcaption {
@@ -1263,5 +1267,11 @@ a.case-card:hover .more {
   .site-footer {
     border: 0;
     padding: 0.5rem 0 0;
+  }
+
+  .section,
+  .figure {
+    content-visibility: visible;
+    contain-intrinsic-size: none;
   }
 }

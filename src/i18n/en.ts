@@ -73,7 +73,7 @@ export const en: Dictionary = {
     'Open-source Web3 contributions: 200+ merged pull requests across Camino, CryptoBlades, aptos-core, and Home Assistant community integrations.',
   metaTitleJavaBackend: 'Java and Spring Boot microservices - Krzysztof Borowiecki',
   metaDescriptionJavaBackend:
-    'Finished enterprise work on web applications with a microservices architecture: Java, Spring Boot, Spring Data, Hibernate, RabbitMQ, Oracle SQL, and Vue.js and TypeScript frontends.',
+    'Finished enterprise Java and Spring Boot microservices: Spring Data, Hibernate, RabbitMQ, Oracle SQL, and Vue.js TypeScript frontends.',
   metaTitle404: 'Page not found on chriserus.com - Krzysztof Borowiecki',
   metaDescription404:
     'This page is not on chriserus.com. Return home for Krzysztof Borowiecki, Senior Fullstack Engineer (Java, TypeScript) with blockchain, in Wrocław, Poland.',

@@ -93,7 +93,7 @@ const commands: Command[] = [
     <p class="prompt" id="command-palette-title">
       <span class="dollar" aria-hidden="true">$</span>{ui.commandTitle}
     </p>
-    <button type="button" class="cmd-close" data-cmd-close aria-label="Escape">Esc</button>
+    <button type="button" class="cmd-close" data-cmd-close>Esc</button>
   </div>
   <input
     class="cmd-input"
@@ -101,6 +101,8 @@ const commands: Command[] = [
     autocomplete="off"
     spellcheck="false"
     placeholder={ui.commandPlaceholder}
+    aria-label={ui.commandPlaceholder}
+    aria-autocomplete="list"
     aria-controls="command-list"
     data-cmd-input
   />

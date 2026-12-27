@@ -28,8 +28,11 @@ const googleSiteVerification =
 <title>{seo.title}</title>
 <meta name="description" content={seo.description} />
 <link rel="canonical" href={seo.canonical} />
+<link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap-index.xml" />
 <meta name="author" content={person.name} />
 <meta name="theme-color" content={THEME_COLOR} />
+<meta name="color-scheme" content="dark light" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta name="robots" content={seo.robots} />
 {
   googleSiteVerification ? (
