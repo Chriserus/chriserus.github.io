@@ -10,6 +10,7 @@ const pages = [
   { path: '/', name: 'home' },
   { path: '/work/smart-home/', name: 'work_smart_home' },
   { path: '/work/web3/', name: 'work_web3' },
+  { path: '/work/java-backend/', name: 'work_java_backend' },
 ];
 
 const viewports = [

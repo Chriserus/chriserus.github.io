@@ -1,0 +1,12 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import JavaBackendPage from '../../components/JavaBackendPage.astro';
+import { t } from '../../i18n';
+
+const locale = 'en' as const;
+const ui = t(locale);
+---
+
+<BaseLayout current="work" path="/work/java-backend/" readingProgress>
+  <JavaBackendPage ui={ui} locale={locale} />
+</BaseLayout>

@@ -50,9 +50,11 @@ const OG_BY_PATH: Record<string, string> = {
   '/': '/og.png',
   '/work/smart-home/': '/og-smart-home.png',
   '/work/web3/': '/og-web3.png',
+  '/work/java-backend/': '/og-java-backend.png',
   '/pl/': '/og-pl.png',
   '/pl/work/smart-home/': '/og-pl-smart-home.png',
   '/pl/work/web3/': '/og-pl-web3.png',
+  '/pl/work/java-backend/': '/og-pl-java-backend.png',
 };
 
 export function canonicalUrl(path: string): string {
@@ -101,6 +103,15 @@ function pageCopy(path: string) {
       description: ui.metaDescriptionWeb3,
       ogType: 'article' as const,
       ogImageAlt: ui.caseStudies[1].ogImageAlt,
+      indexable: true,
+    };
+  }
+  if (enPath === '/work/java-backend/') {
+    return {
+      title: ui.metaTitleJavaBackend,
+      description: ui.metaDescriptionJavaBackend,
+      ogType: 'article' as const,
+      ogImageAlt: ui.caseStudies[2].ogImageAlt,
       indexable: true,
     };
   }

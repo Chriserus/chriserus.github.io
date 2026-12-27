@@ -7,8 +7,10 @@ export type SkillGroupCopy = {
   skills: readonly string[];
 };
 
+export type WorkSlug = 'smart-home' | 'web3' | 'java-backend';
+
 export type CaseStudyCopy = {
-  slug: 'smart-home' | 'web3';
+  slug: WorkSlug;
   title: string;
   kind: string;
   summary: string;
@@ -26,6 +28,11 @@ export type ArchNode = {
   label: string;
   sub: string;
   soft?: boolean;
+};
+
+export type StackItem = {
+  label: string;
+  detail: string;
 };
 
 export type Dictionary = {
@@ -77,12 +84,23 @@ export type Dictionary = {
   experienceHeading: string;
   educationHeading: string;
   languagesHeading: string;
+  recommendationsHeading: string;
+  recommendationsKicker: string;
+  recommendationsNote: string;
+  recommendationsShowAll: string;
+  recommendationsShowFewer: string;
+  recommendationsLinkedIn: string;
+  recommendationTeammate: string;
+  recommendationManaged: string;
+  downloadCv: string;
   metaTitleHome: string;
   metaDescriptionHome: string;
   metaTitleSmartHome: string;
   metaDescriptionSmartHome: string;
   metaTitleWeb3: string;
   metaDescriptionWeb3: string;
+  metaTitleJavaBackend: string;
+  metaDescriptionJavaBackend: string;
   metaTitle404: string;
   metaDescription404: string;
   jobTitle: string;
@@ -97,8 +115,17 @@ export type Dictionary = {
   archNodes: readonly ArchNode[];
   contribPrimary: readonly { label: string; sub: string }[];
   contribOlder: readonly { label: string; sub: string }[];
+  javaBackendBody: readonly string[];
+  javaArchitectureTitle: string;
+  javaArchitectureDescription: string;
+  javaArchitectureCaption: string;
+  javaArchNodes: readonly ArchNode[];
+  javaStackHeading: string;
+  javaStackItems: readonly StackItem[];
+  javaShowsHeading: string;
+  javaShowsItems: readonly string[];
   skillGroups: readonly SkillGroupCopy[];
-  caseStudies: readonly [CaseStudyCopy, CaseStudyCopy];
+  caseStudies: readonly [CaseStudyCopy, CaseStudyCopy, CaseStudyCopy];
   experienceCards: readonly ExperienceCopy[];
   education: readonly string[];
   languages: readonly { name: string; level: string }[];

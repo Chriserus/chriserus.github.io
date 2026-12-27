@@ -9,9 +9,11 @@ const shots = [
   { url: '/og-preview/', file: 'og.png' },
   { url: '/og-preview/smart-home/', file: 'og-smart-home.png' },
   { url: '/og-preview/web3/', file: 'og-web3.png' },
+  { url: '/og-preview/java-backend/', file: 'og-java-backend.png' },
   { url: '/og-preview/pl/', file: 'og-pl.png' },
   { url: '/og-preview/pl/smart-home/', file: 'og-pl-smart-home.png' },
   { url: '/og-preview/pl/web3/', file: 'og-pl-web3.png' },
+  { url: '/og-preview/pl/java-backend/', file: 'og-pl-java-backend.png' },
 ];
 
 const browser = await puppeteer.launch({

@@ -1,0 +1,74 @@
+---
+import Prompt from './Prompt.astro';
+import { recommendations } from '../data/recommendations';
+import { LINKEDIN_RECOMMENDATIONS_URL } from '../data/site';
+import type { Dictionary } from '../i18n';
+
+interface Props {
+  ui: Dictionary;
+}
+
+const { ui } = Astro.props;
+const featured = recommendations.slice(0, 4);
+const rest = recommendations.slice(4);
+
+function relationLabel(relation: (typeof recommendations)[number]['relation']): string {
+  return relation === 'managed' ? ui.recommendationManaged : ui.recommendationTeammate;
+}
+---
+
+<section class="section" id="recommendations" aria-labelledby="recommendations-heading">
+  <div class="section-inner">
+    <Prompt command="cat recommendations.txt" />
+    <p class="kicker">{ui.recommendationsKicker}</p>
+    <h2 id="recommendations-heading">{ui.recommendationsHeading}</h2>
+    {
+      ui.recommendationsNote ? (
+        <p class="lede rec-note">{ui.recommendationsNote}</p>
+      ) : null
+    }
+    <div class="rec-grid">
+      {
+        featured.map((item) => (
+          <article class="rec-card">
+            <blockquote>
+              <p>{item.quote}</p>
+            </blockquote>
+            <footer>
+              <span class="rec-name">{item.name}</span>
+              <span class="rec-title">{item.title}</span>
+              <span class="rec-rel">{relationLabel(item.relation)}</span>
+            </footer>
+          </article>
+        ))
+      }
+    </div>
+    <details class="rec-more">
+      <summary class="btn btn-ghost rec-toggle">
+        <span class="rec-toggle-more">{ui.recommendationsShowAll}</span>
+        <span class="rec-toggle-less">{ui.recommendationsShowFewer}</span>
+      </summary>
+      <div class="rec-grid rec-rest">
+        {
+          rest.map((item) => (
+            <article class="rec-card">
+              <blockquote>
+                <p>{item.quote}</p>
+              </blockquote>
+              <footer>
+                <span class="rec-name">{item.name}</span>
+                <span class="rec-title">{item.title}</span>
+                <span class="rec-rel">{relationLabel(item.relation)}</span>
+              </footer>
+            </article>
+          ))
+        }
+      </div>
+    </details>
+    <p class="rec-linkedin">
+      <a href={LINKEDIN_RECOMMENDATIONS_URL} rel="me noopener noreferrer" target="_blank">
+        {ui.recommendationsLinkedIn} <span class="visually-hidden">{ui.newTab}</span>
+      </a>
+    </p>
+  </div>
+</section>

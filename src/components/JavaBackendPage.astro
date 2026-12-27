@@ -1,0 +1,58 @@
+---
+import Prompt from './Prompt.astro';
+import HeadingAnchor from './HeadingAnchor.astro';
+import CasePager from './CasePager.astro';
+import JavaBackendDiagram from './JavaBackendDiagram.astro';
+import type { Dictionary, Locale } from '../i18n';
+import { homePath } from '../i18n';
+
+interface Props {
+  ui: Dictionary;
+  locale: Locale;
+}
+
+const { ui, locale } = Astro.props;
+const study = ui.caseStudies[2];
+---
+
+<main id="main">
+  <article class="page-hero" aria-labelledby="case-title">
+    <div class="section-inner">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href={homePath(locale)}>{ui.breadcrumbHome}</a></li>
+          <li><a href={`${homePath(locale)}#work`}>{ui.breadcrumbWork}</a></li>
+          <li aria-current="page">{study.title}</li>
+        </ol>
+      </nav>
+      <Prompt command="cat work/java-backend" />
+      <p class="kicker">{study.kind}</p>
+      <h1 id="case-title">{study.title}</h1>
+      <HeadingAnchor id="overview" label={ui.sectionLink}>{ui.overview}</HeadingAnchor>
+      <div class="prose">
+        {ui.javaBackendBody.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+      <HeadingAnchor id="architecture" label={ui.sectionLink}>{ui.architecture}</HeadingAnchor>
+      <JavaBackendDiagram ui={ui} />
+      <HeadingAnchor id="stack" label={ui.sectionLink}>{ui.javaStackHeading}</HeadingAnchor>
+      <div class="prose">
+        <ul>
+          {
+            ui.javaStackItems.map((item) => (
+              <li>
+                <strong>{item.label}:</strong> {item.detail}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <HeadingAnchor id="shows" label={ui.sectionLink}>{ui.javaShowsHeading}</HeadingAnchor>
+      <div class="prose">
+        <ul>
+          {ui.javaShowsItems.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+      <CasePager ui={ui} locale={locale} slug="java-backend" />
+    </div>
+  </article>
+</main>

@@ -1,5 +1,5 @@
 ---
-import { person } from '../data/site';
+import { person, CV_PDF_PATH } from '../data/site';
 import type { Dictionary, Locale } from '../i18n';
 import { homePath, workPath, localizedPath } from '../i18n';
 
@@ -39,6 +39,12 @@ const commands: Command[] = [
     label: study.title,
     href: workPath(study.slug, locale),
   })),
+  {
+    id: 'cv',
+    group: ui.paletteGroups.links,
+    label: ui.downloadCv,
+    href: CV_PDF_PATH,
+  },
   {
     id: 'linkedin',
     group: ui.paletteGroups.links,

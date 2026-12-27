@@ -52,6 +52,15 @@ export const pl: Dictionary = {
   experienceHeading: 'Doświadczenie',
   educationHeading: 'Edukacja i certyfikaty',
   languagesHeading: 'Języki',
+  recommendationsHeading: 'Co mówią współpracownicy',
+  recommendationsKicker: 'Rekomendacje z LinkedIn',
+  recommendationsNote: 'Oryginalne rekomendacje z LinkedIn w języku angielskim.',
+  recommendationsShowAll: 'Pokaż wszystkie 8 rekomendacji',
+  recommendationsShowFewer: 'Pokaż mniej rekomendacji',
+  recommendationsLinkedIn: 'Zobacz wszystkie 9 rekomendacji na LinkedIn',
+  recommendationTeammate: 'Pracował z Krzysztofem w jednym zespole',
+  recommendationManaged: 'Zarządzał pracą Krzysztofa bezpośrednio',
+  downloadCv: 'Pobierz CV (PDF)',
   metaTitleHome: 'Krzysztof Borowiecki - Senior Fullstack Engineer, Wrocław',
   metaDescriptionHome:
     'Senior Fullstack Engineer (Java, TypeScript) z doświadczeniem w blockchain. Systemy backendowe, aplikacje webowe, Web3 i procesy wspierane przez AI. Wrocław, Polska.',
@@ -61,6 +70,9 @@ export const pl: Dictionary = {
   metaTitleWeb3: 'Open source w Web3 - Krzysztof Borowiecki',
   metaDescriptionWeb3:
     'Open source w Web3: ponad 200 zmergowanych pull requestów w Camino, CryptoBlades, aptos-core i integracjach społeczności Home Assistant.',
+  metaTitleJavaBackend: 'Mikrousługi Java i Spring Boot - Krzysztof Borowiecki',
+  metaDescriptionJavaBackend:
+    'Zakończone prace nad aplikacjami webowymi z architekturą mikrousług: Java, Spring Boot, Spring Data, Hibernate, RabbitMQ, Oracle SQL oraz frontendy Vue.js i TypeScript.',
   metaTitle404: 'Nie znaleziono strony - chriserus.com',
   metaDescription404:
     'Szukana strona nie istnieje w serwisie chriserus.com. Wróć na stronę główną Krzysztofa Borowieckiego, Senior Fullstack Engineer (Java, TypeScript), Wrocław, Polska.',
@@ -169,6 +181,16 @@ export const pl: Dictionary = {
         'Open source w Web3: ponad 200 zmergowanych pull requestów w Camino, CryptoBlades, aptos-core i integracjach społeczności Home Assistant.',
       ogImageAlt: 'Open source w Web3, Krzysztof Borowiecki',
     },
+    {
+      slug: 'java-backend',
+      title: 'Mikrousługi Java i Spring Boot',
+      kind: 'Zakończone prace enterprise',
+      summary:
+        'Aplikacje webowe enterprise z architekturą mikrousług, budowane głównie w Javie ze Spring Boot, Spring Data i Hibernate, z Vue.js i TypeScript na frontendzie, dla międzynarodowych zespołów.',
+      seoDescription:
+        'Zakończone prace nad aplikacjami webowymi z architekturą mikrousług: Java, Spring Boot, Spring Data, Hibernate, RabbitMQ, Oracle SQL oraz frontendy Vue.js i TypeScript.',
+      ogImageAlt: 'Mikrousługi Java i Spring Boot, Krzysztof Borowiecki',
+    },
   ],
   experienceCards: [
     {
@@ -191,10 +213,55 @@ export const pl: Dictionary = {
     { name: 'Angielski', level: 'C1' },
     { name: 'Niemiecki', level: 'B1' },
   ],
+  javaBackendBody: [
+    'Zakończone prace nad aplikacjami webowymi z architekturą mikrousług. Backend powstał głównie w Javie ze Spring, Spring Boot, Spring Data i Hibernate, a frontend w Vue.js i TypeScript.',
+    'Jedną z tych aplikacji dostarczono dla dużego klienta z sektora logistycznego. Prace prowadzono w międzynarodowym zespole z kolegami z Niemiec i Estonii, przy codziennej współpracy z kluczowymi interesariuszami z Niemiec. Zespół pracował w Agile Kanban z Jirą.',
+    'Obok rozwoju funkcji rola objęła wprowadzanie nowych kolegów do projektu, doradzanie przy projektach wewnętrznych, udział jako ekspert techniczny w rekrutacji oraz okazjonalne zastępowanie lidera zespołu.',
+    'Wcześniejsza praca w tym samym torze Java obejmowała aplikację webową do rezerwacji hot desk, używaną przez klientów w Niemczech i Polsce, zbudowaną w Javie, MySQL i z interfejsami JSF.',
+    'Nazwy klientów i pracodawców celowo pominięto.',
+  ],
+  javaArchitectureTitle: 'Architektura logiczna mikrousług Java i Spring Boot',
+  javaArchitectureDescription:
+    'Układ ogólny: klient web w Vue.js, TypeScript i JSF połączony z usługami Spring Boot w Javie ze Spring, Spring Data i Hibernate; RabbitMQ do komunikacji; warstwa danych z Oracle SQL, MySQL i Liquibase; ścieżka dostarczania i jakości z JUnit, Mockito, Maven, Git, Jenkins i Docker. Nazwy klientów i pracodawców pominięto.',
+  javaArchitectureCaption:
+    'Tylko komponenty logiczne. Nazwy klientów i pracodawców celowo pominięto.',
+  javaArchNodes: [
+    { id: 'web', label: 'Klient web', sub: 'Vue.js, TypeScript, JSF' },
+    {
+      id: 'services',
+      label: 'Usługi Spring Boot',
+      sub: 'Java, Spring, Spring Data, Hibernate',
+    },
+    { id: 'messaging', label: 'Komunikacja', sub: 'RabbitMQ' },
+    { id: 'data', label: 'Warstwa danych', sub: 'Oracle SQL, MySQL, Liquibase' },
+    {
+      id: 'delivery',
+      label: 'Dostarczanie i jakość',
+      sub: 'JUnit, Mockito, Maven, Git, Jenkins, Docker',
+      soft: true,
+    },
+  ],
+  javaStackHeading: 'Skład i bloki budulcowe',
+  javaStackItems: [
+    { label: 'Klient web', detail: 'Vue.js, TypeScript, JSF (wcześniejsza aplikacja)' },
+    { label: 'Usługi', detail: 'Java, Spring Framework, Spring Boot, Spring Data, Hibernate' },
+    { label: 'Komunikacja', detail: 'RabbitMQ' },
+    { label: 'Dane', detail: 'Oracle SQL, MySQL, migracje Liquibase' },
+    { label: 'Testy', detail: 'JUnit, Mockito' },
+    { label: 'Budowanie i dostarczanie', detail: 'Maven, Git, Jenkins, Docker' },
+    { label: 'Sposób pracy', detail: 'Agile Kanban, Jira' },
+  ],
+  javaShowsHeading: 'Co z tego wynika',
+  javaShowsItems: [
+    'Głębokie doświadczenie backendowe w Javie i ekosystemie Spring, w architekturze mikrousług.',
+    'Dostarczanie full-stack na styku usług Java oraz frontendów Vue.js lub TypeScript.',
+    'Praca z międzynarodowymi zespołami i interesariuszami oraz rozwój w kierunku mentoringu i udziału w rekrutacji.',
+  ],
   nav: [
     { id: 'skills', hash: '#skills', label: 'Umiejętności' },
     { id: 'work', hash: '#work', label: 'Projekty' },
     { id: 'experience', hash: '#experience', label: 'Doświadczenie' },
+    { id: 'recommendations', hash: '#recommendations', label: 'Rekomendacje' },
     { id: 'education', hash: '#education', label: 'Edukacja' },
   ],
   paletteGroups: {

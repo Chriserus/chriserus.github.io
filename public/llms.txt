@@ -4,16 +4,19 @@
 
 Builds enterprise backends and web apps with Java/Spring Boot and React/TypeScript, plus smart contracts and Web3 tooling. Uses AI-assisted engineering workflows and coding agents across development, code review, and self-hosted automation. 8+ years of commercial experience since 2018. Also known as Chriserus.
 
-English is the default language. Polish pages live under `/pl/`.
+English is the default language. Polish pages live under `/pl/`. A sanitized public CV is available as a PDF.
 
 ## Pages
 
 - [Home](https://chriserus.com/): Portfolio of Krzysztof Borowiecki (Chriserus)
 - [Self-hosted smart-home platform](https://chriserus.com/work/smart-home/): Personal project. Home Assistant core with Frigate NVR, ESPHome devices, a Proxmox host, UniFi networking, Zigbee and Shelly devices, external uptime monitoring, e-ink dashboards, and AI agents assisting with operations.
 - [Open-source Web3 contributions](https://chriserus.com/work/web3/): Open source. 200+ merged pull requests across Chain4Travel's Camino ecosystem, CryptoBlades and aptos-core, plus Home Assistant community integrations. Older finished Web3 work includes Riveted Technology, CryptoBlades, and Chain4Travel.
+- [Java and Spring Boot microservices](https://chriserus.com/work/java-backend/): Finished enterprise work on web applications with a microservices architecture: Java, Spring Boot, Spring Data, Hibernate, RabbitMQ, Oracle SQL, and Vue.js and TypeScript frontends. Client and employer names are left out on purpose.
+- [CV (PDF)](https://chriserus.com/Krzysztof-Borowiecki-CV.pdf): Sanitized public CV for Krzysztof Borowiecki
 - [Strona główna](https://chriserus.com/pl/): Portfolio Krzysztofa Borowieckiego (Chriserus), język polski
 - [Self-hosted platforma smart home](https://chriserus.com/pl/work/smart-home/): Projekt osobisty. Home Assistant core z Frigate NVR, urządzeniami ESPHome, hostem Proxmox, siecią UniFi, urządzeniami Zigbee i Shelly, zewnętrznym monitoringiem dostępności, ekranami e-ink i agentami AI wspierającymi obsługę.
 - [Open source w Web3](https://chriserus.com/pl/work/web3/): Open source. Ponad 200 zmergowanych pull requestów w ekosystemie Camino firmy Chain4Travel, CryptoBlades i aptos-core, plus integracje społeczności Home Assistant. Wcześniejsze projekty Web3 obejmują Riveted Technology, CryptoBlades i Chain4Travel.
+- [Mikrousługi Java i Spring Boot](https://chriserus.com/pl/work/java-backend/): Zakończone prace nad aplikacjami webowymi z architekturą mikrousług: Java, Spring Boot, Spring Data, Hibernate, RabbitMQ, Oracle SQL oraz frontendy Vue.js i TypeScript. Nazwy klientów i pracodawców celowo pominięto.
 
 ## Skills
 
@@ -30,6 +33,10 @@ Independent B2B software engineer (ChriserusSoftware) since 2021.
 
 - Product SaaS: Built and extended a public safety incident and crisis management product, including modules such as customizable forms and mobile event management, using React, Java and Spring Boot. Took part in software design and architecture decisions for microservices and web applications, and implemented and maintained new features.
 - Blockchain and dApps: Architected and developed full stack blockchain applications that combined Solidity smart contracts with frontend and backend services, using TypeScript, React, Node.js, AWS and REST. As Tech Lead at Riveted Technology, led work on a large play to earn Web3 game on Binance Smart Chain, including smart contract features and application work that talked to contracts and backend services; at Chain4Travel, built frontend libraries for the Camino chain and added features to and maintained Camino Wallet.
+
+## Recommendations
+
+Eight LinkedIn recommendations are published on the home page (English quotes). A ninth is available on LinkedIn: https://www.linkedin.com/in/krzysztof-borowiecki/
 
 ## Education and certification
 
@@ -49,3 +56,4 @@ Independent B2B software engineer (ChriserusSoftware) since 2021.
 - [LinkedIn](https://www.linkedin.com/in/krzysztof-borowiecki)
 - [GitHub](https://github.com/Chriserus)
 - [X](https://x.com/Chriserus)
+- [CV (PDF)](https://chriserus.com/Krzysztof-Borowiecki-CV.pdf)
