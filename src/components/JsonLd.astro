@@ -1,5 +1,5 @@
 ---
-import { SITE_URL, person } from '../data/site';
+import { SITE_URL, person, CV_PDF_URL, CV_DOWNLOAD_NAME } from '../data/site';
 import {
   PERSON_ID,
   WEBSITE_ID,
@@ -72,6 +72,14 @@ const personNode = {
   worksFor: {
     '@type': 'Organization',
     name: 'ChriserusSoftware',
+  },
+  subjectOf: {
+    '@type': 'DigitalDocument',
+    name: CV_DOWNLOAD_NAME,
+    encodingFormat: 'application/pdf',
+    url: CV_PDF_URL,
+    inLanguage: SITE_LANGUAGE_EN,
+    about: { '@id': PERSON_ID },
   },
 };
 

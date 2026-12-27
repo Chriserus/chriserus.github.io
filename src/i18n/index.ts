@@ -1,8 +1,8 @@
 import { en } from './en';
 import { pl } from './pl';
-import type { Dictionary, Locale } from './types';
+import type { Dictionary, Locale, WorkSlug } from './types';
 
-export type { Dictionary, Locale } from './types';
+export type { Dictionary, Locale, WorkSlug, CaseStudyCopy } from './types';
 
 export const locales = ['en', 'pl'] as const;
 export const defaultLocale: Locale = 'en';
@@ -16,7 +16,7 @@ export function homePath(locale: Locale): string {
   return locale === 'pl' ? '/pl/' : '/';
 }
 
-export function workPath(slug: 'smart-home' | 'web3', locale: Locale): string {
+export function workPath(slug: WorkSlug, locale: Locale): string {
   return locale === 'pl' ? `/pl/work/${slug}/` : `/work/${slug}/`;
 }
 
@@ -57,7 +57,9 @@ export const INDEXABLE_PATHS = [
   '/',
   '/work/smart-home/',
   '/work/web3/',
+  '/work/java-backend/',
   '/pl/',
   '/pl/work/smart-home/',
   '/pl/work/web3/',
+  '/pl/work/java-backend/',
 ] as const;

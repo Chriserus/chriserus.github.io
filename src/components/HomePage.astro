@@ -3,8 +3,9 @@ import Prompt from './Prompt.astro';
 import SkillGroup from './SkillGroup.astro';
 import CaseCard from './CaseCard.astro';
 import ExperienceCard from './ExperienceCard.astro';
+import Recommendations from './Recommendations.astro';
 import type { Dictionary, Locale } from '../i18n';
-import { person } from '../data/site';
+import { person, CV_PDF_PATH, CV_DOWNLOAD_NAME } from '../data/site';
 import { workPath } from '../i18n';
 
 interface Props {
@@ -28,6 +29,9 @@ const { ui, locale } = Astro.props;
       <div class="hero-actions">
         <a class="btn btn-primary" href={person.linkedin} rel="me noopener noreferrer" target="_blank">
           LinkedIn <span class="visually-hidden">{ui.newTab}</span>
+        </a>
+        <a class="btn btn-ghost" href={CV_PDF_PATH} download={CV_DOWNLOAD_NAME} type="application/pdf">
+          {ui.downloadCv}
         </a>
         <a class="btn btn-ghost" href={person.github} rel="me noopener noreferrer" target="_blank">
           GitHub <span class="visually-hidden">{ui.newTab}</span>
@@ -53,7 +57,7 @@ const { ui, locale } = Astro.props;
     <div class="section-inner">
       <Prompt command="ls selected-work" />
       <h2 id="work-heading">{ui.workHeading}</h2>
-      <div class="card-grid">
+      <div class="card-grid work-grid">
         {
           ui.caseStudies.map((study) => (
             <CaseCard study={study} href={workPath(study.slug, locale)} readLabel={ui.readCase} />
@@ -73,6 +77,8 @@ const { ui, locale } = Astro.props;
       </div>
     </div>
   </section>
+
+  <Recommendations ui={ui} />
 
   <section class="section" id="education" aria-labelledby="education-heading">
     <div class="section-inner">

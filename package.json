@@ -12,6 +12,8 @@
     "build": "ASTRO_TELEMETRY_DISABLED=1 astro build && node scripts/github-pages-404.mjs",
     "preview": "ASTRO_TELEMETRY_DISABLED=1 astro preview",
     "check": "ASTRO_TELEMETRY_DISABLED=1 astro check",
+    "cv": "node scripts/generate-cv.mjs",
+    "audit": "node scripts/audit-content.mjs",
     "astro": "astro"
   },
   "dependencies": {
