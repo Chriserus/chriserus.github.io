@@ -8,6 +8,7 @@ import {
   PROFILE_FIRST_NAME,
   PROFILE_LAST_NAME,
   PROFILE_USERNAME,
+  TWITTER_HANDLE,
   getPageSeo,
 } from '../data/seo';
 
@@ -57,6 +58,8 @@ const googleSiteVerification =
   ) : null
 }
 <meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content={TWITTER_HANDLE} />
+<meta name="twitter:creator" content={TWITTER_HANDLE} />
 <meta name="twitter:title" content={seo.title} />
 <meta name="twitter:description" content={seo.description} />
 <meta name="twitter:image" content={seo.ogImage} />
