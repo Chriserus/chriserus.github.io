@@ -255,8 +255,10 @@ html.js .header-js-controls {
   text-decoration: none;
   padding: 0.35rem 0.1rem;
   min-height: 24px;
+  min-width: 24px;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
 }
 
 .nav a:hover,

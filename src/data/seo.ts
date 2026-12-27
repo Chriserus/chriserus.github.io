@@ -18,6 +18,7 @@ export const OG_IMAGE_TYPE = 'image/png';
 export const SITE_LANGUAGE_EN = 'en';
 export const SITE_LANGUAGE_PL = 'pl';
 export const PROFILE_USERNAME = 'Chriserus';
+export const TWITTER_HANDLE = `@${PROFILE_USERNAME}`;
 export const PROFILE_FIRST_NAME = 'Krzysztof';
 export const PROFILE_LAST_NAME = 'Borowiecki';
 export const PERSON_ID = `${SITE_URL}/#person`;

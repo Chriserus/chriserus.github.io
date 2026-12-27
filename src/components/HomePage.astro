@@ -32,6 +32,9 @@ const { ui, locale } = Astro.props;
         <a class="btn btn-ghost" href={person.github} rel="me noopener noreferrer" target="_blank">
           GitHub <span class="visually-hidden">{ui.newTab}</span>
         </a>
+        <a class="btn btn-ghost" href={person.x} rel="me noopener noreferrer" target="_blank">
+          {person.xLabelFull} <span class="visually-hidden">{ui.newTab}</span>
+        </a>
       </div>
     </div>
   </section>
